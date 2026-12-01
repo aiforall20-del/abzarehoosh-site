@@ -174,3 +174,8 @@ svg.chart{width:100%;height:220px;display:block}
 #toast.show{transform:translate(-50%,0)}
 @media (max-width:560px){.stats.s4{grid-template-columns:1fr 1fr}.bigprice{font-size:24px}.nrow>a{flex-basis:96px}}
 main.wrap{padding-top:22px;padding-bottom:50px}
+.linklist{list-style:none;display:flex;flex-direction:column;gap:8px}.linklist li{padding:6px 0;border-bottom:1px dashed var(--line)}.linklist li:last-child{border:0}.linklist a:hover{color:var(--brand)}
+.rep-item{display:flex;flex-direction:column;gap:4px;transition:.2s}.rep-item:hover{border-color:var(--brand)}.rep-item span{font-size:13px}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
+.livebox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0;background:var(--card2)}.livebox b{font-size:22px}
+.learn{max-width:860px;margin:0 auto}.learn ul{padding-inline-start:22px;margin-bottom:10px;line-height:2.1}
