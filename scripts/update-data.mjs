@@ -158,11 +158,14 @@ async function updateNews(old) {
   }));
   const norm = (t) => t.replace(/[\s‌،؛:«»"'!؟?.\-–—]/g, '').slice(0, 40);
   const seen = new Set();
+  const perSrc = {};
   const merged = [...all, ...(old.items || [])]
     .sort((a, b) => (b.image ? 1 : 0) - (a.image ? 1 : 0))
     .filter((n) => { const k = norm(n.title); if (seen.has(k)) return false; seen.add(k); return true; })
     .filter((n) => Date.now() - new Date(n.date) < 4 * 864e5 && new Date(n.date) <= Date.now() + 36e5)
+    .filter((n) => /[\u0600-\u06FF]/.test(n.title))
     .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .filter((n) => (perSrc[n.source] = (perSrc[n.source] || 0) + 1) <= 35)
     .slice(0, 150);
   return { items: merged };
 }
