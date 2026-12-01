@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /receipts
+Disallow: /courses/learn
+Disallow: /track
+
+Sitemap: https://abzarehoosh.ir/sitemap.xml
