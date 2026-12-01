@@ -5,6 +5,9 @@ import { extname, join, normalize } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import * as S from './lib/sources.mjs';
 import { PAGES, renderDocument, ASSETS, CAT, SITE } from './public/assets/render.mjs';
+import { ARTICLES } from './lib/articles.mjs';
+import * as RP from './lib/reports.mjs';
+import './lib/pages-extra.mjs';
 
 const ROOT = join(process.cwd(), 'public');
 const PORT = process.env.PORT || 3000;
@@ -18,6 +21,8 @@ const TYPES = {
 const readSeed = async (f) => { try { return JSON.parse(await readFile(join(ROOT, 'data', f), 'utf8')); } catch { return {}; } };
 const D = { prices: await readSeed('prices.json'), news: await readSeed('news.json') };
 D.news.items ||= [];
+D.articles = ARTICLES;
+D.reports = await readSeed('reports.json');
 const T = { crypto: 0, global: 0, fng: 0, iran: 0, news: 0 }; // زمان آخرین دادهٔ تازهٔ هر بخش
 const status = {};
 const touch = () => { D.prices.updated = new Date().toISOString(); };
@@ -67,10 +72,14 @@ every('github', 3 * 60e3, async () => {
   for (const k of ['crypto', 'global', 'fng', 'iran']) {
     if (p[k] && gt > T[k] + 60e3) { D.prices[k] = p[k]; T[k] = gt; used.push(k); }
   }
+  try { const rp = await S.get(base + 'reports.json?t=' + Date.now()); D.reports = RP.mergeReports(D.reports, rp); used.push('reports'); } catch {}
   if (n.items?.length) { const before = D.news.items[0]?.link; D.news.items = S.mergeNews(n.items, D.news.items); if (D.news.items[0]?.link !== before) used.push('news'); }
   if (used.length) touch();
   return used.length ? 'used: ' + used.join(',') : 'up to date';
 }, 3000);
+
+// گزارش روزانه: هر ۵ دقیقه گزارش امروز با آخرین قیمت‌ها و تیترها کامل می‌شود
+every('reports', 5 * 60e3, async () => { if (!T.iran && !T.crypto) return 'waiting'; RP.updateReports(D.reports, D.prices, D.news); return Object.keys(D.reports).length + ' days'; }, 90e3);
 
 // ---------------- مسیرها ----------------
 const REDIRECT = { '/index.html': '/', '/index': '/', '/crypto.html': '/crypto', '/market.html': '/market', '/news.html': '/news', '/converter.html': '/converter', '/about.html': '/about', '/404.html': '/' };
@@ -83,6 +92,10 @@ function route(pathname, qs) {
   if ((m = p.match(/^\/news\/([a-z]+)$/)) && CAT[m[1]]) return { page: 'news', param: m[1] };
   if ((m = p.match(/^\/coin\/([a-z0-9-]+)$/))) return { page: 'coin', param: m[1] };
   if ((m = p.match(/^\/price\/([a-z0-9-]+)$/))) return { page: 'price', param: m[1] };
+  if (p === '/report') return { page: 'reports' };
+  if ((m = p.match(/^\/report\/(\d{4}-\d{2}-\d{2})$/))) return { page: 'report', param: m[1] };
+  if (p === '/learn') return { page: 'learn' };
+  if ((m = p.match(/^\/learn\/([a-z0-9-]+)$/))) return { page: 'article', param: m[1] };
   return null;
 }
 function sitemap() {
@@ -90,7 +103,9 @@ function sitemap() {
   const urls = [['/', 'always', '1.0'], ['/crypto', 'always', '0.9'], ['/market', 'always', '0.9'], ['/news', 'always', '0.9'], ['/converter', 'daily', '0.6'], ['/about', 'monthly', '0.3'],
     ...Object.keys(CAT).map((k) => [`/news/${k}`, 'always', '0.8']),
     ...Object.entries(ASSETS).filter(([k]) => D.prices.iran?.[k]).map(([, a]) => [`/price/${a[0]}`, 'always', '0.8']),
-    ...(D.prices.crypto || []).map((c) => [`/coin/${c.id}`, 'hourly', c.rank <= 20 ? '0.8' : '0.6'])];
+    ...(D.prices.crypto || []).map((c) => [`/coin/${c.id}`, 'hourly', c.rank <= 20 ? '0.8' : '0.6']),
+    ['/report', 'daily', '0.7'], ...Object.keys(D.reports).map((k) => [`/report/${k}`, 'daily', '0.5']),
+    ['/learn', 'weekly', '0.6'], ...ARTICLES.map((a) => [`/learn/${a.slug}`, 'monthly', '0.6'])];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, f, p]) => `<url><loc>${SITE.url}${u}</loc><lastmod>${now}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`;
 }
 
