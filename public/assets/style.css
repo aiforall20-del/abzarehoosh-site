@@ -41,6 +41,8 @@ section{margin-top:30px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .pad{padding:18px}
 .grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+body{overflow-x:hidden}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 .page-title{margin:6px 0 4px;font-size:26px;font-weight:800}
 .page-sub{color:var(--muted);margin-bottom:8px}
