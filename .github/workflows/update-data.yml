@@ -26,6 +26,7 @@ jobs:
           mkdir -p out
           curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/data/prices.json?t=$(date +%s)" -o out/prices.json || cp public/data/prices.json out/ || true
           curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/data/news.json?t=$(date +%s)" -o out/news.json || cp public/data/news.json out/ || true
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/data/reports.json?t=$(date +%s)" -o out/reports.json || true
       - name: Fetch data
         run: node scripts/update-data.mjs out
       - name: Publish to data branch (no redeploy)
@@ -34,6 +35,6 @@ jobs:
           git init -q -b data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add prices.json news.json
+          git add prices.json news.json reports.json
           git commit -qm "data $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
