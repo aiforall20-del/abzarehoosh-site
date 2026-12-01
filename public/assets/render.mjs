@@ -1,7 +1,7 @@
 // قالب‌ساز مشترک: هم سرور (SEO) و هم مرورگر (به‌روزرسانی زنده) از این فایل استفاده می‌کنند
 export const SITE = { name: 'نبض بازار', tagline: 'قیمت لحظه‌ای طلا، دلار و کریپتو', domain: 'abzarehoosh.ir', url: 'https://abzarehoosh.ir', alt: ['ابزارهوش', 'Abzarehoosh', 'Nabz-e Bazar'] };
 const LOGO = '<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M2 13h4l2.5-6 4 11 3-8 1.8 3H22" fill="none" stroke="#1a1000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-export const NAV = [['/', 'خانه'], ['/crypto', 'ارزهای دیجیتال'], ['/market', 'طلا، سکه و ارز'], ['/news', 'اخبار'], ['/converter', 'مبدل']];
+export const NAV = [['/crypto', 'ارزهای دیجیتال'], ['/market', 'طلا، سکه و ارز'], ['/news', 'اخبار'], ['/report', 'گزارش روزانه'], ['/learn', 'آموزش'], ['/converter', 'مبدل']];
 export const CAT = { crypto: ['ارز دیجیتال', '₿'], gold: ['طلا و سکه', '🏅'], currency: ['ارز و دلار', '💵'], bourse: ['بورس', '📈'], economy: ['اقتصاد', '🏦'] };
 const FNG_FA = { 'Extreme Fear': 'ترس شدید', Fear: 'ترس', Neutral: 'خنثی', Greed: 'طمع', 'Extreme Greed': 'طمع شدید' };
 // کلید: [اسلاگ، نام کوتاه، آیکن، واحد]  واحد: t=تومان، $=دلار، i=شاخص
@@ -16,6 +16,22 @@ export const ASSETS = {
   bourse: ['tehran-stock-index', 'شاخص بورس تهران', '📈', 'i']
 };
 export const SLUG2KEY = Object.fromEntries(Object.entries(ASSETS).map(([k, v]) => [v[0], k]));
+// عبارت‌های رایجی که مردم برای هر قیمت جستجو می‌کنند
+export const SYN = {
+  usd: ['قیمت دلار امروز', 'نرخ دلار آزاد', 'قیمت دلار بازار آزاد تهران', 'دلار تهران'], usdt: ['قیمت تتر به تومان', 'قیمت USDT', 'نرخ تتر امروز'],
+  eur: ['قیمت یورو امروز', 'نرخ یورو آزاد'], gbp: ['قیمت پوند امروز', 'نرخ پوند انگلیس'], aed: ['قیمت درهم امروز', 'نرخ درهم دبی'], try: ['قیمت لیر ترکیه', 'نرخ لیر امروز'],
+  cny: ['قیمت یوان', 'نرخ یوان چین'], iqd: ['قیمت دینار عراق', 'نرخ دینار'],
+  gold18: ['قیمت طلا امروز', 'قیمت طلای ۱۸ عیار', 'قیمت هر گرم طلا', 'قیمت طلا ۱۸ عیار امروز'], gold24: ['قیمت طلای ۲۴ عیار', 'قیمت طلای خالص', 'قیمت شمش طلا'],
+  mesghal: ['قیمت مثقال طلا', 'قیمت طلای آب‌شده', 'قیمت آبشده امروز'], ons: ['قیمت انس طلا', 'اونس جهانی طلا', 'قیمت جهانی طلا'],
+  sekee: ['قیمت سکه امروز', 'قیمت سکه امامی', 'قیمت سکه تمام طرح جدید'], sekeb: ['قیمت سکه بهار آزادی', 'قیمت سکه طرح قدیم'],
+  nim: ['قیمت نیم سکه امروز', 'نیم سکه امامی'], rob: ['قیمت ربع سکه امروز', 'ربع سکه امامی'], gerami: ['قیمت سکه گرمی', 'سکه یک گرمی'],
+  silver: ['قیمت نقره امروز', 'قیمت هر گرم نقره'], silverOns: ['قیمت انس نقره', 'قیمت جهانی نقره'], brent: ['قیمت نفت برنت', 'قیمت جهانی نفت'],
+  bourse: ['شاخص بورس امروز', 'شاخص کل بورس تهران']
+};
+// مقالهٔ آموزشی مرتبط با هر قیمت/ارز
+export const LEARN = { bitcoin: 'what-is-bitcoin', tether: 'what-is-tether', usdt: 'what-is-tether', sekee: 'emami-vs-bahar-azadi', sekeb: 'emami-vs-bahar-azadi', nim: 'emami-vs-bahar-azadi', rob: 'emami-vs-bahar-azadi', gerami: 'emami-vs-bahar-azadi', gold18: 'gold-18k-vs-24k', gold24: 'gold-18k-vs-24k', mesghal: 'gold-18k-vs-24k', ons: 'gold-ounce' };
+const learnLink = (k) => LEARN[k] ? `<p>📘 بیشتر بخوانید: <a href="/learn/${LEARN[k]}">${{ 'what-is-bitcoin': 'بیت‌کوین چیست؟', 'what-is-tether': 'تتر چیست و چرا قیمتش با دلار تغییر می‌کند؟', 'emami-vs-bahar-azadi': 'فرق سکه امامی و بهار آزادی', 'gold-18k-vs-24k': 'فرق طلای ۱۸ و ۲۴ عیار و مثقال', 'gold-ounce': 'انس طلا چیست؟' }[LEARN[k]]}</a></p>` : '';
+const plain = (t) => String(t).split(String.fromCharCode(8204)).join(' ');
 
 // ---------- قالب‌بندی ----------
 export const esc = (s = '') => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -26,7 +42,7 @@ const pct = (n) => n == null || isNaN(n) ? '<span class="muted">—</span>' : `<
 const cls = (n) => (n >= 0 ? 'up' : 'down');
 const toman = (r) => (r == null ? null : r / 10);
 const TZ = 'Asia/Tehran';
-export const jdate = (d = new Date()) => new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d));
+export const jdate = (d = new Date()) => { const p = Object.fromEntries(new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(new Date(d)).map((x) => [x.type, x.value])); return `${p.weekday} ${p.day} ${p.month} ${p.year}`; };
 const jshort = (d = new Date()) => new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: TZ, day: 'numeric', month: 'long' }).format(new Date(d));
 const jtime = (d) => new Intl.DateTimeFormat('fa-IR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }).format(new Date(d));
 const tsDate = (ts) => (ts ? ts.replace(' ', 'T') + '+03:30' : null);
@@ -40,7 +56,7 @@ export const ago = (iso) => {
 };
 const rateOf = (D) => toman(D.prices?.iran?.usdt?.p) || toman(D.prices?.iran?.usd?.p);
 const val = (k, v) => { const u = ASSETS[k]?.[3] || 't'; return u === '$' ? usd(v) : u === 'i' ? fa(v) : fa(toman(v)); };
-const unitName = (k) => ({ t: 'تومان', $: 'دلار', i: 'واحد' }[ASSETS[k]?.[3] || 't']);
+const unitName = (k) => ({ t: 'تومان', $: '', i: 'واحد' }[ASSETS[k]?.[3] || 't']);
 const dir = (n, up = 'افزایش', down = 'کاهش') => (n >= 0 ? up : down);
 
 // ---------- اجزای کوچک ----------
@@ -153,13 +169,13 @@ export const PAGES = {
         gainers: mv.slice(0, 5).map(mrow).join('') || '—', losers: mv.slice(-5).reverse().map(mrow).join('') || '—', fng: fngGauge(p.fng)
       };
     },
-    tpl: (b) => `<h1 class="sr-only">قیمت لحظه‌ای ارز دیجیتال، طلا، سکه و دلار و اخبار اقتصادی امروز</h1>
+    tpl: (b, D) => `<h1 class="sr-only">قیمت لحظه‌ای ارز دیجیتال، طلا، سکه و دلار و اخبار اقتصادی امروز</h1>
       ${b('stats', 'stats')}<section>${b('hero', 'hero')}</section><section>${b('summary', 'card summary')}</section>
       <section><div class="sec-head"><h2>قیمت ارزهای دیجیتال</h2><a class="more" href="/crypto">مشاهده همه ←</a></div>${b('top')}</section>
       <section><div class="sec-head"><h2>آخرین اخبار</h2>${b('ntabs', 'tabs')}</div>${b('ngrid', 'grid g3')}<div class="center" style="margin-top:18px"><a class="btn ghost" href="/news">اخبار بیشتر</a></div></section>
       <section><div class="sec-head"><h2>قیمت طلا و سکه</h2><a class="more" href="/market">جدول کامل ←</a></div>${b('gold', 'grid g4')}</section>
       <section><div class="sec-head"><h2>قیمت ارز و دلار</h2><a class="more" href="/market">جدول کامل ←</a></div>${b('fx', 'grid g4')}</section>
-      <section class="grid g3"><div class="card pad"><div class="sec-head"><h2>بیشترین رشد ۲۴ ساعت</h2></div>${b('gainers')}</div><div class="card pad"><div class="sec-head"><h2>بیشترین افت ۲۴ ساعت</h2></div>${b('losers')}</div><div class="card pad"><div class="sec-head"><h2>ترس و طمع</h2></div>${b('fng')}</div></section>`
+      <section class="grid g3"><div class="card pad"><div class="sec-head"><h2>بیشترین رشد ۲۴ ساعت</h2></div>${b('gainers')}</div><div class="card pad"><div class="sec-head"><h2>بیشترین افت ۲۴ ساعت</h2></div>${b('losers')}</div><div class="card pad"><div class="sec-head"><h2>ترس و طمع</h2></div>${b('fng')}</div></section>${homeExtra(D)}`
   },
 
   crypto: {
@@ -183,7 +199,7 @@ export const PAGES = {
     meta(D, id) {
       const c = this.find(D, id); if (!c) return null;
       const r = rateOf(D);
-      return { title: `قیمت ${c.fa} (${c.symbol}) امروز به دلار و تومان — لحظه‌ای | ${SITE.name}`, desc: `قیمت لحظه‌ای ${c.fa} (${c.name}) امروز ${usd(c.price)}${r ? ` معادل ${fa(c.price * r, c.price * r < 10 ? 2 : 0)} تومان` : ''}؛ تغییرات ۲۴ ساعته، ارزش بازار، نمودار هفتگی و آخرین اخبار ${c.fa}.`, path: `/coin/${c.id}`, crumbs: [['خانه', '/'], ['ارزهای دیجیتال', '/crypto'], [`قیمت ${c.fa}`, `/coin/${c.id}`]] };
+      return { title: `قیمت ${c.fa} (${c.symbol}) امروز به دلار و تومان — لحظه‌ای | ${SITE.name}`, desc: `قیمت لحظه‌ای ${c.fa} (${c.name}) امروز ${usd(c.price)}${r ? ` معادل ${fa(c.price * r, c.price * r < 10 ? 2 : 0)} تومان` : ''}؛ تغییرات ۲۴ ساعته، ارزش بازار، نمودار هفتگی و آخرین اخبار ${c.fa}.`, path: `/coin/${c.id}`, kw: [`قیمت ${plain(c.fa)}`, `قیمت ${c.fa} امروز`, `${plain(c.fa)} به تومان`, `قیمت ${c.symbol}`, `${c.name} price`].join('، '), crumbs: [['خانه', '/'], ['ارزهای دیجیتال', '/crypto'], [`قیمت ${c.fa}`, `/coin/${c.id}`]] };
     },
     sec(D, st, id) {
       const c = this.find(D, id); if (!c) return {};
@@ -200,6 +216,7 @@ export const PAGES = {
           <p>${esc(c.fa)} (${esc(c.name)}) با نماد ${esc(c.symbol)} در حال حاضر رتبهٔ ${fa(c.rank)} بازار ارزهای دیجیتال را از نظر ارزش بازار در اختیار دارد. قیمت هر واحد ${esc(c.fa)} اکنون ${usd(c.price)} است${r ? ` که با احتساب نرخ تتر (${fa(r)} تومان) معادل حدود ${fa(c.price * r, c.price * r < 10 ? 2 : 0)} تومان می‌شود` : ''}. ${c.ch24h != null ? `این ارز در ۲۴ ساعت گذشته ${fa(Math.abs(c.ch24h), 2)} درصد ${dir(c.ch24h)}` : ''}${c.ch7d != null ? ` و در هفت روز اخیر ${fa(Math.abs(c.ch7d), 2)} درصد ${dir(c.ch7d)} داشته است` : ''}.</p>
           <p>ارزش کل بازار ${esc(c.fa)} ${big(c.cap)} و حجم معاملات ۲۴ ساعتهٔ آن ${big(c.vol)} است.${c.ath ? ` بالاترین قیمت تاریخ ${esc(c.fa)} ${usd(c.ath)} بوده و قیمت فعلی ${fa(Math.max(athGap, 0), 1)} درصد پایین‌تر از این سقف قرار دارد.` : ''}${c.low ? ` کمترین و بیشترین قیمت ۲۴ ساعت گذشته به‌ترتیب ${usd(c.low)} و ${usd(c.high)} بوده است.` : ''}</p>
           <h3>${esc(c.fa)} چند تومان است؟</h3><p>${r ? `هر ${esc(c.fa)} امروز حدود ${fa(c.price * r, c.price * r < 10 ? 2 : 0)} تومان قیمت دارد. برای تبدیل مقدارهای دیگر از <a href="/converter?from=${c.id}">مبدل ارز دیجیتال</a> استفاده کنید.` : 'نرخ تومانی در حال دریافت است.'}</p>
+          <p>اگر «قیمت ${esc(plain(c.fa))}»، «${esc(plain(c.fa))} به تومان»، «قیمت ${esc(c.symbol)}» یا «${esc(c.name)} price» را جستجو کرده‌اید، قیمت لحظه‌ای ${esc(c.fa)} به دلار و تومان را در بالای همین صفحه می‌بینید.</p>${learnLink(c.id)}
           <p class="disclaimer">این صفحه به‌صورت خودکار و لحظه‌ای به‌روز می‌شود و توصیهٔ خرید یا فروش نیست.</p>`,
         cnews: news.length ? news.map(newsCard).join('') : empty(`خبر تازه‌ای دربارهٔ ${esc(c.fa)} نیست.`),
         cothers: others.map((x) => `<a class="chip-link" href="/coin/${x.id}">قیمت ${esc(x.fa)}</a>`).join('')
@@ -234,7 +251,7 @@ export const PAGES = {
     meta(D, slug) {
       const k = SLUG2KEY[slug], x = D.prices?.iran?.[k]; if (!x) return null;
       const n = ASSETS[k][1];
-      return { title: `قیمت ${n} امروز ${jshort()} — لحظه‌ای | ${SITE.name}`, desc: `قیمت ${n} امروز ${jdate()}: ${val(k, x.p)} ${unitName(k)}؛ تغییرات روزانه، کمترین و بیشترین قیمت امروز و آخرین اخبار ${n} به‌صورت لحظه‌ای.`, path: `/price/${slug}`, crumbs: [['خانه', '/'], ['طلا، سکه و ارز', '/market'], [`قیمت ${n}`, `/price/${slug}`]] };
+      return { title: `قیمت ${n} امروز ${jshort()} — لحظه‌ای | ${SITE.name}`, desc: `قیمت ${n} امروز ${jdate()}: ${val(k, x.p)} ${unitName(k)}؛ تغییرات روزانه، کمترین و بیشترین قیمت امروز و آخرین اخبار ${n} به‌صورت لحظه‌ای.`, path: `/price/${slug}`, kw: (SYN[k] || []).join('، '), crumbs: [['خانه', '/'], ['طلا، سکه و ارز', '/market'], [`قیمت ${n}`, `/price/${slug}`]] };
     },
     sec(D, st, slug) {
       const k = SLUG2KEY[slug], ir = D.prices?.iran || {}, x = ir[k]; if (!x) return {};
@@ -247,7 +264,7 @@ export const PAGES = {
           <div class="bigprice"><b class="ltr" data-k="a-${k}">${val(k, x.p)}</b> <small>${u}</small> ${pct(x.dp)}</div>`,
         pstats: [statBox('تغییر امروز', x.d ? val(k, Math.abs(x.d)) : '—', x.dp), statBox('کمترین امروز', x.l ? val(k, x.l) : '—'), statBox('بیشترین امروز', x.h ? val(k, x.h) : '—'), statBox('آخرین به‌روزرسانی', x.ts ? jtime(tsDate(x.ts)) : '—')].join(''),
         pabout: `<h2>قیمت ${esc(n)} امروز چند است؟</h2><p>قیمت ${esc(n)} امروز ${jdate()} ${val(k, x.p)} ${u} است${x.dp ? ` که نسبت به روز گذشته ${fa(Math.abs(x.dp), 2)} درصد ${dir(x.dp)} نشان می‌دهد` : ''}.${x.l && x.h ? ` کمترین قیمت ${esc(n)} امروز ${val(k, x.l)} و بیشترین آن ${val(k, x.h)} ${u} بوده است.` : ''}${x.ts ? ` آخرین به‌روزرسانی این قیمت ساعت ${jtime(tsDate(x.ts))} به وقت تهران انجام شده است.` : ''}</p>
-          <p>این صفحه به‌صورت خودکار و لحظه‌ای به‌روز می‌شود. برای مقایسه با سایر بازارها، <a href="/market">جدول کامل قیمت طلا، سکه و ارز</a> و <a href="/crypto">قیمت ارزهای دیجیتال</a> را ببینید.</p>`,
+          <p>این صفحه به‌صورت خودکار و لحظه‌ای به‌روز می‌شود. برای مقایسه با سایر بازارها، <a href="/market">جدول کامل قیمت طلا، سکه و ارز</a> و <a href="/crypto">قیمت ارزهای دیجیتال</a> را ببینید.</p>${SYN[k] ? `<p>اگر عبارت‌هایی مثل ${SYN[k].map((x) => `«${x}»`).join('، ')} را جستجو کرده‌اید، قیمت لحظه‌ای و به‌روز آن را در بالای همین صفحه می‌بینید.</p>` : ''}${learnLink(k)}`,
         pnews: news.length ? news.map(newsCard).join('') : empty('خبر تازه‌ای در این زمینه نیست.'),
         pothers: others.map((o) => `<a class="chip-link" href="/price/${ASSETS[o][0]}">قیمت ${esc(ASSETS[o][1])}</a>`).join('')
       };
@@ -307,7 +324,7 @@ export const PAGES = {
 // همهٔ بخش‌های زندهٔ یک صفحه (برای سرور و مرورگر)
 export function sections(route, D, st = {}) {
   const P = PAGES[route.page];
-  return { ...common(D), ...P.sec.call(P, D, st, route.param) };
+  return { ...common(D), ...(P ? P.sec.call(P, D, st, route.param) : {}) };
 }
 
 // ---------- صفحهٔ کامل HTML (فقط سرور) ----------
@@ -332,7 +349,7 @@ export function renderDocument(route, D, m) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(m.title)}</title>
 <meta name="description" content="${esc(m.desc)}">
-${m.noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'}
+${m.kw ? `<meta name="keywords" content="${esc(m.kw)}">\n` : ''}${m.noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'}
 ${url ? `<link rel="canonical" href="${url}">` : ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="${esc(m.title)}"><meta property="og:description" content="${esc(m.desc)}">${url ? `<meta property="og:url" content="${url}">` : ''}
@@ -359,10 +376,21 @@ ${P.tpl(b, D, route.param)}
   <div><div class="logo">${LOGO}<span>${SITE.name}<small>${SITE.tagline}</small></span></div>
   <p class="disclaimer">${SITE.name} قیمت ارزهای دیجیتال، طلا، سکه و ارز را هر دقیقه و تازه‌ترین تیترهای اقتصادی را هر چند دقیقه به‌صورت خودکار از منابع معتبر جمع‌آوری می‌کند. اخبار متعلق به منبع اصلی‌شان هستند. مطالب این سایت توصیهٔ مالی یا سرمایه‌گذاری نیست.</p></div>
   <div><h4>قیمت‌های پربازدید</h4><ul>${popular.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
-  <div><h4>اخبار</h4><ul>${Object.entries(CAT).map(([k, [t]]) => `<li><a href="/news/${k}">اخبار ${t}</a></li>`).join('')}<li><a href="/converter">مبدل ارز</a></li><li><a href="/about">درباره ما</a></li></ul></div>
+  <div><h4>اخبار</h4><ul>${Object.entries(CAT).map(([k, [t]]) => `<li><a href="/news/${k}">اخبار ${t}</a></li>`).join('')}<li><a href="/report">گزارش روزانهٔ بازار</a></li><li><a href="/learn">آموزش بازار</a></li><li><a href="/converter">مبدل ارز</a></li><li><a href="/about">درباره ما</a></li></ul></div>
 </div><div class="copy"><span>© ${SITE.name} — ${SITE.domain}</span><span>منابع داده: CoinGecko، نوبیتکس، TGJU و رسانه‌های اقتصادی</span></div></div></footer>
 <script type="application/json" id="route">${JSON.stringify(route).replace(/</g, '\\u' + '003c')}</script>
 <script type="module" src="/assets/app.mjs?v=3"></script>
 </body>
 </html>`;
 }
+
+// بخش گزارش‌ها و آموزش در صفحهٔ اصلی (فقط سمت سرور)
+function homeExtra(D) {
+  const reps = Object.keys(D.reports || {}).sort().reverse().slice(0, 5);
+  const arts = (D.articles || []).slice(0, 5);
+  if (!reps.length && !arts.length) return '';
+  return `<section class="grid g2">
+    <div class="card pad"><div class="sec-head"><h2>گزارش روزانهٔ بازار</h2><a class="more" href="/report">آرشیو ←</a></div><ul class="linklist">${reps.map((k) => `<li><a href="/report/${k}">گزارش بازار ${jdate(D.reports[k].at)}</a></li>`).join('') || '<li class="muted">به‌زودی</li>'}</ul></div>
+    <div class="card pad"><div class="sec-head"><h2>آموزش بازار</h2><a class="more" href="/learn">همه ←</a></div><ul class="linklist">${arts.map((a) => `<li><a href="/learn/${a.slug}">${esc(a.title)}</a></li>`).join('')}</ul></div></section>`;
+}
+export { pct, cls, toman, val, unitName, dir, rateOf, jshort, jtime, newsCard, newsRow, empty, table, statBox, priceCard, marketRows, marketHead, cryptoRows, cryptoHead, coinIcon };
