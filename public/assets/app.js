@@ -1,7 +1,7 @@
 // ابزارهوش — اخبار و قیمت لحظه‌ای بازار
 const SITE = { name: 'ابزارهوش', tagline: 'اخبار و قیمت لحظه‌ای بازار', domain: 'abzarehoosh.ir' };
 const NAV = [['/', 'خانه'], ['/crypto', 'ارزهای دیجیتال'], ['/market', 'طلا، سکه و ارز'], ['/news', 'اخبار'], ['/converter', 'مبدل']];
-const CAT = { crypto: ['ارز دیجیتال', '₿'], gold: ['طلا و سکه', '🪙'], currency: ['ارز و دلار', '💵'], bourse: ['بورس', '📈'], economy: ['اقتصاد', '🏦'] };
+const CAT = { crypto: ['ارز دیجیتال', '₿'], gold: ['طلا و سکه', '🏅'], currency: ['ارز و دلار', '💵'], bourse: ['بورس', '📈'], economy: ['اقتصاد', '🏦'] };
 const FNG_FA = { 'Extreme Fear': 'ترس شدید', Fear: 'ترس', Neutral: 'خنثی', Greed: 'طمع', 'Extreme Greed': 'طمع شدید' };
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -188,7 +188,7 @@ const PAGES = {
     $('#topCrypto thead').innerHTML = cryptoHead(false);
     $('#topCrypto tbody').innerHTML = cryptoRows((p.crypto || []).slice(0, 10)) || '<tr><td colspan="7" class="empty">—</td></tr>';
 
-    $('#goldCards').innerHTML = [['gold18', '🟡'], ['sekee', '🪙'], ['mesghal', '⚖️'], ['ons', '🌍', '$'], ['nim', '🪙'], ['rob', '🪙'], ['gold24', '🟨'], ['silver', '⚪']].map(([k, i, u]) => priceCard(ir[k], i, u)).join('');
+    $('#goldCards').innerHTML = [['gold18', '🟡'], ['sekee', '🏅'], ['mesghal', '⚖️'], ['ons', '🌍', '$'], ['nim', '🏅'], ['rob', '🏅'], ['gold24', '🟨'], ['silver', '⚪']].map(([k, i, u]) => priceCard(ir[k], i, u)).join('');
     $('#fxCards').innerHTML = [['usd', '🇺🇸'], ['usdt', '₮'], ['eur', '🇪🇺'], ['aed', '🇦🇪'], ['gbp', '🇬🇧'], ['try', '🇹🇷'], ['cny', '🇨🇳'], ['brent', '🛢️', '$']].map(([k, i, u]) => priceCard(ir[k], i, u)).join('');
 
     const mv = (p.crypto || []).filter((c) => c.ch24h != null).sort((a, b) => b.ch24h - a.ch24h);
@@ -232,7 +232,7 @@ const PAGES = {
     $('#coinTbl').innerHTML = `<thead>${marketHead('تومان')}</thead><tbody>${marketRows(['sekee', 'sekeb', 'nim', 'rob', 'gerami'], ir)}</tbody>`;
     $('#fxTbl').innerHTML = `<thead>${marketHead('تومان')}</thead><tbody>${marketRows(['usd', 'usdt', 'eur', 'gbp', 'aed', 'try', 'cny', 'iqd'], ir)}</tbody>`;
     $('#globalTbl').innerHTML = `<thead>${marketHead()}</thead><tbody>${marketRows(['ons', 'silverOns', 'brent', 'bourse'], ir)}</tbody>`;
-    $('#mcards').innerHTML = [['gold18', '🟡'], ['sekee', '🪙'], ['usd', '🇺🇸'], ['ons', '🌍', '$']].map(([k, i, u]) => priceCard(ir[k], i, u)).join('');
+    $('#mcards').innerHTML = [['gold18', '🟡'], ['sekee', '🏅'], ['usd', '🇺🇸'], ['ons', '🌍', '$']].map(([k, i, u]) => priceCard(ir[k], i, u)).join('');
     const news = (DATA.news?.items || []).filter((n) => n.cat === 'gold' || n.cat === 'currency').slice(0, 6);
     $('#mnews').innerHTML = news.map(newsCard).join('') || '<div class="card empty">—</div>';
   },
