@@ -82,6 +82,14 @@ every('github', 3 * 60e3, async () => {
 every('reports', 5 * 60e3, async () => { if (!T.iran && !T.crypto) return 'waiting'; RP.updateReports(D.reports, D.prices, D.news); return Object.keys(D.reports).length + ' days'; }, 90e3);
 
 // ---------------- مسیرها ----------------
+// آدرس‌های نسخهٔ قدیمی سایت که در گوگل ثبت شده‌اند (برای رفع خطای 404 در Search Console)
+const LEGACY = [
+  [/^\/prompts(\/.*)?$/, '/learn'], [/^\/courses(_?\/learn)?$/, '/learn'], [/^\/courses_\/learn$/, '/learn'],
+  [/^\/tools(\/.*)?$/, '/'], [/^\/shop(\/.*)?$/, '/'], [/^\/(track|receipts|orders|checkout)$/, '/'],
+  [/^\/(contact|tickets|refund|rules|privacy|ads)$/, '/about'],
+  [/^\/gold$/, '/price/gold-18k'], [/^\/dollar$/, '/price/dollar']
+];
+const legacy = (p) => { for (const [re, to] of LEGACY) if (re.test(p)) return to; return null; };
 const REDIRECT = { '/index.html': '/', '/index': '/', '/crypto.html': '/crypto', '/market.html': '/market', '/news.html': '/news', '/converter.html': '/converter', '/about.html': '/about', '/404.html': '/' };
 function route(pathname, qs) {
   const p = pathname;
@@ -127,6 +135,7 @@ createServer(async (req, res) => {
     let p = decodeURIComponent(u.pathname);
     if (p.length > 1 && p.endsWith('/')) return send(req, res, 301, '', HTML, { location: p.replace(/\/+$/, '') + u.search });
     if (REDIRECT[p]) return send(req, res, 301, '', HTML, { location: REDIRECT[p] });
+    { const lg = legacy(p); if (lg) return send(req, res, 301, '', HTML, { location: lg }); }
     if (req.headers.host && /^www\./.test(req.headers.host)) return send(req, res, 301, '', HTML, { location: SITE.url + p + u.search });
 
     // API
