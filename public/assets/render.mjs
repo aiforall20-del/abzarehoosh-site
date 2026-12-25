@@ -1,5 +1,5 @@
 // قالب‌ساز مشترک: هم سرور (SEO) و هم مرورگر (به‌روزرسانی زنده) از این فایل استفاده می‌کنند
-export const SITE = { name: 'ابزارهوش', tagline: 'قیمت لحظه‌ای طلا، دلار و کریپتو', domain: 'abzarehoosh.ir', url: 'https://abzarehoosh.ir', alt: ['نبض بازار', 'Abzarehoosh', 'Abzar-e Hoosh'] };
+export const SITE = { name: 'نبض بازار', tagline: 'قیمت لحظه‌ای طلا، دلار و کریپتو', domain: 'abzarehoosh.ir', url: 'https://abzarehoosh.ir', alt: ['ابزارهوش', 'Abzarehoosh', 'Nabz-e Bazar'] };
 const LOGO = '<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M2 13h4l2.5-6 4 11 3-8 1.8 3H22" fill="none" stroke="#1a1000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 export const NAV = [['/crypto', 'ارزهای دیجیتال'], ['/market', 'طلا، سکه و ارز'], ['/news', 'اخبار'], ['/report', 'گزارش روزانه'], ['/learn', 'آموزش'], ['/converter', 'مبدل']];
 export const CAT = { crypto: ['ارز دیجیتال', '₿'], gold: ['طلا و سکه', '🏅'], currency: ['ارز و دلار', '💵'], bourse: ['بورس', '📈'], economy: ['اقتصاد', '🏦'] };
