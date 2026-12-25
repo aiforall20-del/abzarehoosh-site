@@ -9,3 +9,5 @@
 - `start.mjs` سرور Node برای لیارا (پورت ۳۰۰۰)
 
 اجرای دستی به‌روزرسانی: تب **Actions** ← Update prices and news ← Run workflow
+
+Last SEO update: 2026-12-25
