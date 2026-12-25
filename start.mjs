@@ -4,7 +4,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import * as S from './lib/sources.mjs';
-import { PAGES, renderDocument, ASSETS, CAT, SITE } from './public/assets/render.mjs';
+import { PAGES, renderDocument, ASSETS, CAT, SITE, CONV } from './public/assets/render.mjs';
 import { ARTICLES } from './lib/articles.mjs';
 import * as RP from './lib/reports.mjs';
 import './lib/pages-extra.mjs';
@@ -95,6 +95,7 @@ function route(pathname, qs) {
   const p = pathname;
   if (p === '/') return { page: 'home' };
   if (['/crypto', '/market', '/converter', '/about'].includes(p)) return { page: p.slice(1) };
+  if (p.startsWith('/converter/') && CONV[p.slice(11)]) return { page: 'converter', param: p.slice(11) };
   if (p === '/news') return { page: 'news', st: qs.get('q') ? { q: qs.get('q').slice(0, 60) } : undefined };
   let m;
   if ((m = p.match(/^\/news\/([a-z]+)$/)) && CAT[m[1]]) return { page: 'news', param: m[1] };
@@ -108,7 +109,7 @@ function route(pathname, qs) {
 }
 function sitemap() {
   const now = D.prices.updated || new Date().toISOString();
-  const urls = [['/', 'always', '1.0'], ['/crypto', 'always', '0.9'], ['/market', 'always', '0.9'], ['/news', 'always', '0.9'], ['/converter', 'daily', '0.6'], ['/about', 'monthly', '0.3'],
+  const urls = [['/', 'always', '1.0'], ['/crypto', 'always', '0.9'], ['/market', 'always', '0.9'], ['/news', 'always', '0.9'], ['/converter', 'daily', '0.6'], ...Object.keys(CONV).map((k) => [`/converter/${k}`, 'hourly', '0.7']), ['/about', 'monthly', '0.3'],
     ...Object.keys(CAT).map((k) => [`/news/${k}`, 'always', '0.8']),
     ...Object.entries(ASSETS).filter(([k]) => D.prices.iran?.[k]).map(([, a]) => [`/price/${a[0]}`, 'always', '0.8']),
     ...(D.prices.crypto || []).map((c) => [`/coin/${c.id}`, 'hourly', c.rank <= 20 ? '0.8' : '0.6']),
