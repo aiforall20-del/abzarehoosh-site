@@ -52,12 +52,12 @@ function toast(t) {
 // مبدل
 function calc() {
   const from = $('#from'), to = $('#to'), amt = $('#amt'); if (!from || !D.prices) return;
-  const ir = D.prices.iran || {}, rate = (ir.usdt?.p || ir.usd?.p || 0) / 10;
+  const ir = D.prices.iran || {}, usdPage = route.param === 'usd-to-toman' && ir.usd?.p, rate = ((usdPage ? ir.usd.p : 0) || ir.usdt?.p || ir.usd?.p || 0) / 10;
   const price = (id) => id === 'USD' ? 1 : id === 'IRT' ? (rate ? 1 / rate : NaN) : (D.prices.crypto || []).find((c) => c.id === id)?.price;
   const a = parseFloat(String(amt.value).replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/,/g, '')) || 0;
   const r = (a * price(from.value)) / price(to.value);
   $('#res').innerHTML = isFinite(r) ? `<span class="ltr">${fa(r, r < 1 ? 8 : r < 100 ? 4 : 0)}</span> <small class="muted">${to.options[to.selectedIndex]?.text || ''}</small>` : '—';
-  $('#rateNote').textContent = rate ? `نرخ دلار به تومان بر اساس قیمت لحظه‌ای تتر: ${fa(rate)} تومان` : '';
+  $('#rateNote').textContent = rate ? `نرخ دلار به تومان بر اساس قیمت لحظه‌ای ${usdPage ? 'دلار آزاد' : 'تتر'}: ${fa(rate)} تومان` : '';
 }
 
 // رویدادها
@@ -81,7 +81,7 @@ document.addEventListener('input', (e) => {
   if (lsGet('theme')) document.documentElement.dataset.theme = lsGet('theme');
   if (route.page === 'converter') {
     const qs = new URLSearchParams(location.search);
-    $('#from').value = qs.get('from') || 'bitcoin'; $('#to').value = 'IRT';
+    $('#from').value = qs.get('from') || $('#from').dataset.def || 'bitcoin'; $('#to').value = 'IRT';
   }
   if (route.st?.q && $('#nq')) $('#nq').value = route.st.q;
   await Promise.all([refreshPrices(), refreshNews()]);

@@ -29,9 +29,104 @@ export const SYN = {
   bourse: ['شاخص بورس امروز', 'شاخص کل بورس تهران']
 };
 // مقالهٔ آموزشی مرتبط با هر قیمت/ارز
-export const LEARN = { bitcoin: 'what-is-bitcoin', tether: 'what-is-tether', usdt: 'what-is-tether', sekee: 'emami-vs-bahar-azadi', sekeb: 'emami-vs-bahar-azadi', nim: 'emami-vs-bahar-azadi', rob: 'emami-vs-bahar-azadi', gerami: 'emami-vs-bahar-azadi', gold18: 'gold-18k-vs-24k', gold24: 'gold-18k-vs-24k', mesghal: 'gold-18k-vs-24k', ons: 'gold-ounce' };
-const learnLink = (k) => LEARN[k] ? `<p>📘 بیشتر بخوانید: <a href="/learn/${LEARN[k]}">${{ 'what-is-bitcoin': 'بیت‌کوین چیست؟', 'what-is-tether': 'تتر چیست و چرا قیمتش با دلار تغییر می‌کند؟', 'emami-vs-bahar-azadi': 'فرق سکه امامی و بهار آزادی', 'gold-18k-vs-24k': 'فرق طلای ۱۸ و ۲۴ عیار و مثقال', 'gold-ounce': 'انس طلا چیست؟' }[LEARN[k]]}</a></p>` : '';
+const COINS_L = ['emami-vs-bahar-azadi', 'coin-bubble'];
+export const LEARN = { bitcoin: ['what-is-bitcoin'], tether: ['what-is-tether', 'tether-toman-price'], usdt: ['tether-toman-price', 'what-is-tether'], usd: ['free-nima-exchange-dollar'], sekee: COINS_L, sekeb: COINS_L, nim: COINS_L, rob: COINS_L, gerami: COINS_L, gold18: ['gold-18k-vs-24k'], gold24: ['gold-18k-vs-24k'], mesghal: ['gold-18k-vs-24k'], ons: ['gold-ounce'] };
+export const LEARN_T = { 'what-is-bitcoin': 'بیت‌کوین چیست؟', 'what-is-tether': 'تتر چیست و چرا قیمتش با دلار تغییر می‌کند؟', 'emami-vs-bahar-azadi': 'فرق سکه امامی و بهار آزادی', 'gold-18k-vs-24k': 'فرق طلای ۱۸ و ۲۴ عیار و مثقال', 'gold-ounce': 'انس طلا چیست؟', 'coin-bubble': 'حباب سکه چیست و چطور حساب می‌شود؟', 'free-nima-exchange-dollar': 'فرق دلار آزاد، دلار نیما و دلار مبادله‌ای', 'tether-toman-price': 'قیمت تتر به تومان چطور تعیین می‌شود؟', 'ai-prompts-market-analysis': 'پرامپت‌های آماده هوش مصنوعی برای تحلیل بازار' };
+const learnLink = (k) => LEARN[k] ? `<p>📘 بیشتر بخوانید: ${LEARN[k].map((a) => `<a href="/learn/${a}">${LEARN_T[a]}</a>`).join('، ')}</p>` : '';
 const plain = (t) => String(t).split(String.fromCharCode(8204)).join(' ');
+// توضیح متا بین ۱۲۰ تا ۱۶۰ نویسه: تکه‌های اختیاری تا وقتی جا هست اضافه می‌شوند
+const fit = (base, ...more) => { let s = base; for (const x of more) if (x && (s + x).length <= 160) s += x; return s; };
+
+// ---------- متن معرفی صفحه‌ها (دیده می‌شود؛ فقط سمت سرور) ----------
+const INTRO = {
+  home: `نبض بازار قیمت لحظه‌ای <a href="/price/dollar">دلار</a>، <a href="/price/tether-toman">تتر</a>، <a href="/price/gold-18k">طلای ۱۸ عیار</a>، <a href="/price/emami-coin">سکه امامی</a> و ارزهای دیجیتال را یک‌جا نشان می‌دهد تا برای دیدن هر نرخ لازم نباشد سراغ سایت جداگانه‌ای بروید. نرخ‌های بازار آزاد تهران هر دقیقه از منابع معتبر خوانده می‌شوند و قیمت بیت‌کوین و صد ارز دیجیتال برتر هم به دلار و هم به تومان آمده است. در ادامهٔ صفحه خلاصهٔ بازار امروز، تازه‌ترین تیترهای اقتصادی، بیشترین رشد و افت کریپتو و شاخص ترس و طمع را می‌بینید. برای حساب‌وکتاب سریع از <a href="/converter">مبدل ارز</a> استفاده کنید و روند روزهای گذشته را در <a href="/report">گزارش روزانهٔ بازار</a> دنبال کنید.`,
+  market: `در این صفحه قیمت لحظه‌ای طلا، سکه و ارز در بازار آزاد تهران را به تومان می‌بینید: از <a href="/price/gold-18k">هر گرم طلای ۱۸ عیار</a> و <a href="/price/mesghal">مثقال طلا</a> تا <a href="/price/emami-coin">سکه امامی</a>، بهار آزادی، نیم و ربع سکه و نرخ <a href="/price/dollar">دلار</a>، یورو، درهم و لیر. کنار هر نرخ، تغییر نسبت به روز قبل و کمترین و بیشترین قیمت امروز آمده است. چون قیمت طلای داخلی از <a href="/price/gold-ounce">انس جهانی</a> و نرخ دلار اثر می‌گیرد، جدول بازارهای جهانی هم کنار آن قرار گرفته است. قیمت‌ها بدون اجرت و سود فروشنده‌اند و جنبهٔ اطلاع‌رسانی دارند؛ روند روزهای قبل را در <a href="/report">گزارش روزانهٔ بازار</a> ببینید.`,
+  crypto: `جدول زیر قیمت لحظه‌ای صد ارز دیجیتال برتر را بر اساس ارزش بازار نشان می‌دهد؛ از <a href="/coin/bitcoin">بیت‌کوین</a> و <a href="/coin/ethereum">اتریوم</a> تا <a href="/coin/tether">تتر</a> و آلت‌کوین‌های کوچک‌تر. قیمت‌ها به دلار هستند و با دکمهٔ «تومان» بر اساس نرخ لحظه‌ای تتر به تومان تبدیل می‌شوند. ستون‌های تغییر یک‌ساعته، روزانه و هفتگی کمک می‌کنند جهت حرکت هر ارز را سریع ببینید. با زدن روی نام هر ارز، صفحهٔ اختصاصی آن با نمودار هفت‌روزه، سقف تاریخی و اخبار مرتبط باز می‌شود. برای تبدیل مقدار دلخواه از <a href="/converter">مبدل ارز دیجیتال</a> کمک بگیرید.`,
+  converter: `با این مبدل می‌توانید هر مقدار از بیت‌کوین، اتریوم، تتر و صد ارز دیجیتال دیگر را به تومان، دلار یا به یکدیگر تبدیل کنید. محاسبه با قیمت جهانی لحظه‌ای هر ارز انجام می‌شود و برای رسیدن به تومان، نرخ روز تتر در بازار ایران به‌کار می‌رود؛ به همین دلیل نتیجه به قیمت صرافی‌های داخلی نزدیک است. کافی است مقدار را وارد کنید و ارز مبدأ و مقصد را انتخاب کنید تا نتیجه بی‌درنگ نمایش داده شود. پرجستجوترین تبدیل‌ها صفحهٔ جداگانه دارند: <a href="/converter/usdt-to-toman">تبدیل تتر به تومان</a>، <a href="/converter/btc-to-toman">تبدیل بیت‌کوین به تومان</a> و <a href="/converter/usd-to-toman">تبدیل دلار به تومان</a>.`
+};
+// معرفی هر قیمت = یک جملهٔ اختصاصی + یک بند گروهی
+const ABOUT = {
+  usd: 'دلار آمریکا مهم‌ترین ارز خارجی در اقتصاد ایران است و نرخ آن روی قیمت طلا، سکه، خودرو و بسیاری از کالاها اثر مستقیم دارد.',
+  usdt: 'تتر (USDT) استیبل‌کوینی هم‌ارزش دلار است و قیمت تومانی آن در صرافی‌های ارز دیجیتال ایران تقریباً هم‌پای دلار آزاد تغییر می‌کند.',
+  eur: 'یورو پول رایج بیشتر کشورهای اتحادیهٔ اروپاست و بعد از دلار پرمعامله‌ترین ارز در بازار آزاد ایران به شمار می‌رود.',
+  gbp: 'پوند انگلیس از قدیمی‌ترین و گران‌ترین ارزهای جهان است و بیشتر برای تحصیل، سفر و نقل‌وانتقال پول به بریتانیا خرید و فروش می‌شود.',
+  aed: 'درهم امارات به دلیل حجم بالای تجارت ایران با دبی اهمیت زیادی دارد و ارزش آن با نسبتی ثابت به دلار آمریکا گره خورده است.',
+  try: 'لیر ترکیه برای مسافران و تاجرانی که با ترکیه کار می‌کنند مهم است و ارزش آن در سال‌های اخیر نوسان زیادی داشته است.',
+  cny: 'یوان چین ارز بزرگ‌ترین شریک تجاری ایران است و در واردات کالا و پرداخت‌های تجاری نقش پررنگی دارد.',
+  iqd: 'دینار عراق بیشتر برای زائران، مسافران و تجارت مرزی با عراق کاربرد دارد و نرخ هر واحد آن در مقایسه با تومان پایین است.',
+  gold18: 'طلای ۱۸ عیار رایج‌ترین طلای زینتی در ایران است؛ یعنی از هر هزار قسمت آن ۷۵۰ قسمت طلای خالص است.',
+  gold24: 'طلای ۲۴ عیار تقریباً طلای خالص است و بیشتر به شکل شمش و طلای سرمایه‌ای معامله می‌شود تا زیورآلات.',
+  mesghal: 'مثقال واحد سنتی معاملهٔ طلای آب‌شده است و هر مثقال حدود ۴٫۶ گرم وزن دارد؛ قیمت آن مرجع اصلی بازار عمدهٔ طلاست.',
+  ons: 'انس یا اونس طلا قیمت جهانی هر ۳۱٫۱ گرم طلای خالص به دلار است و پایهٔ محاسبهٔ قیمت طلا در همهٔ کشورها به شمار می‌رود.',
+  sekee: 'سکه امامی یا سکه تمام طرح جدید پرمعامله‌ترین سکهٔ طلای بانک مرکزی است و حدود ۸٫۱۳ گرم طلای ۲۱٫۶ عیار دارد.',
+  sekeb: 'سکه بهار آزادی یا طرح قدیم هم‌وزن و هم‌عیار سکه امامی است، اما به دلیل تفاوت طرح معمولاً کمی ارزان‌تر از آن معامله می‌شود.',
+  nim: 'نیم سکه نصف وزن سکه تمام، یعنی حدود ۴٫۰۶ گرم طلای ۲۱٫۶ عیار دارد و برای پس‌انداز با سرمایهٔ کمتر محبوب است.',
+  rob: 'ربع سکه حدود ۲٫۰۳ گرم طلای ۲۱٫۶ عیار دارد و به دلیل قیمت پایین‌تر، برای هدیه و پس‌انداز خرد طرفداران زیادی دارد.',
+  gerami: 'سکه گرمی یا یک‌گرمی سبک‌ترین سکهٔ طلای بازار است و بیشتر به‌عنوان هدیه خرید و فروش می‌شود.',
+  silver: 'نقره ارزان‌ترین فلز گران‌بهای پرطرفدار است و هم در جواهرسازی و هم در صنعت کاربرد گسترده دارد.',
+  silverOns: 'انس نقره قیمت جهانی هر ۳۱٫۱ گرم نقرهٔ خالص به دلار است و معمولاً هم‌جهت با طلا اما با نوسان بیشتر حرکت می‌کند.',
+  brent: 'نفت برنت شاخص اصلی قیمت نفت خام در بازارهای جهانی است و روی درآمد ارزی کشورهای صادرکنندهٔ نفت، از جمله ایران، اثر مستقیم دارد.',
+  bourse: 'شاخص کل بورس تهران میانگین وزنی قیمت سهام شرکت‌های پذیرفته‌شده است و تصویری کلی از وضعیت بازار سهام ایران می‌دهد.'
+};
+const GROUP = { usd: 'fx', eur: 'fx', gbp: 'fx', aed: 'fx', try: 'fx', cny: 'fx', iqd: 'fx', usdt: 'usdt', gold18: 'gold', gold24: 'gold', mesghal: 'gold', sekee: 'coin', sekeb: 'coin', nim: 'coin', rob: 'coin', gerami: 'coin', ons: 'world', silverOns: 'world', brent: 'world', silver: 'silver', bourse: 'bourse' };
+const GROUP_TXT = {
+  fx: 'عددی که در این صفحه می‌بینید نرخ بازار آزاد تهران به تومان است و با نرخ‌های رسمی بانکی و مرکز مبادله تفاوت دارد. قیمت هر دقیقه از منابع معتبر خوانده می‌شود و کمترین و بیشترین نرخ امروز، مقدار تغییر نسبت به روز قبل و اخبار مرتبط هم کنار آن آمده است.',
+  usdt: 'نرخ این صفحه قیمت تتر در بازار ارز دیجیتال ایران است و هر دقیقه به‌روز می‌شود. چون بیشتر رمزارزها در ایران با تتر قیمت‌گذاری می‌شوند، همین عدد مبنای محاسبهٔ قیمت تومانی بیت‌کوین و دیگر ارزهای دیجیتال در سایت هم هست. تغییر روزانه و کمترین و بیشترین نرخ امروز را کنار آن می‌بینید.',
+  gold: 'قیمت طلا در ایران بیشتر از دو عامل اثر می‌گیرد: انس جهانی طلا و نرخ دلار در بازار آزاد. قیمت‌های این صفحه نرخ خام بازار است و اجرت ساخت، سود فروشنده و مالیات را شامل نمی‌شود؛ پس قیمت نهایی در طلافروشی کمی بالاتر خواهد بود. نرخ هر دقیقه به‌روز می‌شود.',
+  coin: 'قیمت سکه علاوه بر ارزش طلای داخل آن به عرضه و تقاضای بازار هم بستگی دارد و فاصلهٔ این دو را حباب سکه می‌نامند. نرخ این صفحه قیمت بازار آزاد تهران است که هر دقیقه به‌روز می‌شود و تغییر روزانه و کمترین و بیشترین قیمت امروز هم کنار آن آمده است.',
+  world: 'این نرخ در بازارهای جهانی و به دلار تعیین می‌شود و در ساعات کاری بازارهای بین‌المللی پیوسته تغییر می‌کند. قیمت‌های جهانی روی نرخ داخلی طلا، نقره و ارز اثر می‌گذارند؛ برای همین دنبال کردن آن‌ها برای فعالان بازار ایران هم مفید است.',
+  silver: 'قیمت نقره در ایران از انس جهانی نقره و نرخ دلار اثر می‌گیرد. نرخ این صفحه قیمت هر گرم نقره در بازار آزاد به تومان است که بدون اجرت ساخت و سود فروشنده محاسبه شده و هر دقیقه به‌روز می‌شود؛ تغییر روزانه و کمترین و بیشترین قیمت امروز هم کنار آن آمده است.',
+  bourse: 'عدد این صفحه آخرین مقدار شاخص کل در جلسهٔ معاملاتی بورس تهران است و تغییر آن نسبت به روز قبل نشان می‌دهد بازار سهام در مجموع رشد کرده یا افت داشته است. شاخص فقط در روزهای کاری و ساعت معاملات تغییر می‌کند.'
+};
+const introHtml = (html) => `<section class="card pad prose intro"><p>${html}</p></section>`;
+// پیوندهای داخلی مرتبط هر قیمت
+const REL = {
+  fx: ['usd', 'usdt', 'eur', 'aed'], usdt: ['usd', 'eur', 'aed'], gold: ['gold18', 'gold24', 'mesghal', 'ons', 'sekee'], coin: ['sekee', 'sekeb', 'nim', 'rob', 'gerami', 'gold18'],
+  world: ['ons', 'silverOns', 'brent', 'gold18'], silver: ['silverOns', 'gold18', 'ons'], bourse: ['usd', 'gold18', 'sekee']
+};
+const REL_X = {
+  usd: [['/converter/usd-to-toman', 'تبدیل دلار به تومان'], ['/coin/bitcoin', 'قیمت بیت‌کوین']],
+  usdt: [['/converter/usdt-to-toman', 'تبدیل تتر به تومان'], ['/coin/tether', 'قیمت تتر به دلار'], ['/converter/btc-to-toman', 'تبدیل بیت‌کوین به تومان']],
+  ons: [['/coin/bitcoin', 'قیمت بیت‌کوین']]
+};
+
+// ---------- پرسش‌های متداول (هم در صفحه دیده می‌شود و هم در FAQPage) ----------
+const faqLive = (D, k, pre) => { const x = D.prices?.iran?.[k]; return x ? `${pre} امروز ${jdate()} حدود ${val(k, x.p)} ${unitName(k)} است${x.dp ? ` و نسبت به روز قبل ${fa(Math.abs(x.dp), 2)} درصد ${dir(x.dp)} داشته است` : ''}. این نرخ هر دقیقه در همین صفحه به‌روز می‌شود.` : `${pre} هر دقیقه در همین صفحه به‌روز می‌شود.`; };
+export const FAQ = {
+  home: (D) => [
+    ['قیمت دلار امروز چند است؟', faqLive(D, 'usd', 'قیمت دلار آزاد در بازار تهران')],
+    [`قیمت‌های ${SITE.name} هر چند وقت یک‌بار به‌روز می‌شوند؟`, 'قیمت طلا، سکه و ارز هر دقیقه از TGJU و قیمت ارزهای دیجیتال هر دقیقه از CoinGecko و نوبیتکس خوانده می‌شود. اخبار هم هر چند دقیقه از رسانه‌های اقتصادی جمع‌آوری می‌شوند و صفحه بدون نیاز به رفرش به‌روز می‌ماند.'],
+    ['قیمت تومانی ارزهای دیجیتال چطور محاسبه می‌شود؟', 'قیمت جهانی هر ارز دیجیتال به دلار در نرخ لحظه‌ای تتر در بازار ایران ضرب می‌شود. برای همین قیمت تومانی بیت‌کوین و دیگر ارزها هم با نوسان جهانی آن‌ها تغییر می‌کند و هم با بالا و پایین رفتن نرخ تتر.'],
+    ['آیا می‌توان با این قیمت‌ها خرید و فروش کرد؟', 'قیمت‌ها جنبهٔ اطلاع‌رسانی دارند و نرخ معامله در صرافی، طلافروشی یا بانک ممکن است به دلیل کارمزد، اجرت ساخت، سود فروشنده و مالیات کمی متفاوت باشد. پیش از معامله قیمت نهایی را از فروشنده بپرسید.']
+  ],
+  usd: (D) => [
+    ['قیمت دلار امروز چند است؟', faqLive(D, 'usd', 'قیمت دلار آمریکا در بازار آزاد تهران')],
+    ['فرق دلار آزاد با دلار نیما و مبادله‌ای چیست؟', 'دلار آزاد نرخی است که مردم و صرافی‌ها با آن دلار نقدی خرید و فروش می‌کنند. دلار نیما و مبادله‌ای نرخ‌های رسمی‌اند که فقط برای واردات کالا و معاملات تجاری تعیین می‌شوند و معمولاً از دلار آزاد ارزان‌ترند.'],
+    ['چرا قیمت تتر با قیمت دلار آزاد کمی فرق دارد؟', 'تتر در صرافی‌های ارز دیجیتال و دلار نقدی در صرافی‌های سنتی معامله می‌شود. عرضه و تقاضای این دو بازار جداست و هزینهٔ جابه‌جایی پول هم متفاوت است، برای همین معمولاً چندصد تا چند هزار تومان با هم فاصله دارند.'],
+    ['قیمت دلار در این صفحه از کجا می‌آید؟', 'نرخ دلار هر دقیقه از TGJU که قیمت بازار آزاد تهران را منتشر می‌کند خوانده می‌شود. کمترین و بیشترین نرخ امروز و تغییر نسبت به روز قبل هم از همین منبع است.']
+  ],
+  gold18: (D) => [
+    ['قیمت هر گرم طلای ۱۸ عیار امروز چند است؟', faqLive(D, 'gold18', 'قیمت هر گرم طلای ۱۸ عیار در بازار تهران')],
+    ['قیمت طلای ۱۸ عیار چطور محاسبه می‌شود؟', 'قیمت تقریبی هر گرم طلای ۱۸ عیار از حاصل‌ضرب انس جهانی طلا در نرخ دلار، تقسیم بر عدد ۴۱٫۴۷ به دست می‌آید. این عدد از تقسیم وزن یک انس (۳۱٫۱ گرم) بر عیار ۰٫۷۵ می‌آید و قیمت بازار ممکن است کمی با آن فاصله داشته باشد.'],
+    ['چرا قیمت طلا در طلافروشی بیشتر از این عدد است؟', 'این صفحه قیمت خام هر گرم طلا را نشان می‌دهد. در طلافروشی اجرت ساخت، سود فروشنده و مالیات بر ارزش افزودهٔ اجرت و سود هم به آن اضافه می‌شود و قیمت نهایی را بالاتر می‌برد.'],
+    ['فرق طلای ۱۸ عیار و ۲۴ عیار چیست؟', 'در طلای ۱۸ عیار ۷۵۰ قسمت از هر هزار قسمت طلای خالص است و بقیه فلزهایی مثل مس و نقره‌اند که آن را محکم‌تر می‌کنند. طلای ۲۴ عیار تقریباً خالص است و بیشتر به شکل شمش معامله می‌شود.']
+  ],
+  sekee: (D) => [
+    ['قیمت سکه امامی امروز چند است؟', faqLive(D, 'sekee', 'قیمت سکه امامی (تمام طرح جدید) در بازار تهران')],
+    ['سکه امامی چند گرم طلا دارد؟', 'وزن هر سکه امامی حدود ۸٫۱۳ گرم با عیار ۹۰۰ (معادل ۲۱٫۶ عیار) است؛ یعنی حدود ۷٫۳۲ گرم طلای خالص در آن وجود دارد. نیم سکه و ربع سکه به‌ترتیب نصف و یک‌چهارم این وزن را دارند.'],
+    ['حباب سکه چیست؟', 'حباب سکه فاصلهٔ قیمت بازار سکه با ارزش طلای داخل آن است. ارزش ذاتی از وزن طلای خالص سکه و قیمت روز طلا حساب می‌شود و هرچه حباب بیشتر باشد، ریسک خرید سکه بالاتر است.'],
+    ['فرق سکه امامی و بهار آزادی چیست؟', 'هر دو سکه وزن و عیار یکسانی دارند و تفاوتشان فقط در طرح است: سکه امامی طرح جدید با تصویر امام خمینی و بهار آزادی طرح قدیم است. سکه امامی معمولاً کمی گران‌تر معامله می‌شود.']
+  ]
+};
+const faqHtml = (list) => list?.length ? `<section class="card pad prose faq"><h2>پرسش‌های متداول</h2>${list.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>` : '';
+
+// صفحه‌های مبدل پرجستجو: [ارز مبدأ در مبدل، نام، نماد، کلید قیمت در ایران]
+export const CONV = {
+  'usdt-to-toman': { from: 'tether', n: 'تتر', sym: 'USDT', amounts: [1, 10, 50, 100, 500, 1000, 5000, 10000], page: '/price/tether-toman', intro: 'تتر (USDT) استیبل‌کوینی است که ارزشش تقریباً برابر یک دلار آمریکا نگه داشته می‌شود؛ به همین دلیل قیمت تومانی آن تقریباً هم‌پای نرخ دلار در بازار آزاد حرکت می‌کند. در این صفحه هر مقدار تتر را با نرخ لحظه‌ای بازار ایران به تومان تبدیل می‌کنید و جدول مقادیر رایج، از یک تا ده هزار تتر، هم آماده است. اختلاف اندک قیمت میان صرافی‌ها طبیعی است و به عرضه و تقاضا و کارمزد هر صرافی برمی‌گردد. روند روزانه را در صفحهٔ <a href="/price/tether-toman">قیمت تتر امروز</a> و سازوکار قیمت‌گذاری را در مقالهٔ <a href="/learn/tether-toman-price">قیمت تتر چطور تعیین می‌شود</a> ببینید.' },
+  'btc-to-toman': { from: 'bitcoin', n: 'بیت‌کوین', sym: 'BTC', amounts: [0.0001, 0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1], page: '/coin/bitcoin', intro: 'قیمت بیت‌کوین در بازار جهانی به دلار تعیین می‌شود و قیمت تومانی آن از ضرب همین عدد در نرخ لحظه‌ای تتر به دست می‌آید. پس تومانی بیت‌کوین هم با نوسان جهانی آن تغییر می‌کند و هم با بالا و پایین رفتن دلار در ایران. با این مبدل هر مقدار بیت‌کوین، حتی کسرهای کوچکی مثل یک‌هزارم واحد، را به تومان حساب کنید؛ جدول زیر هم مقدارهای پرکاربرد را نشان می‌دهد. نمودار هفت‌روزه و اخبار را در صفحهٔ <a href="/coin/bitcoin">قیمت بیت‌کوین</a> و مبانی آن را در مقالهٔ <a href="/learn/what-is-bitcoin">بیت‌کوین چیست</a> ببینید.' },
+  'usd-to-toman': { from: 'USD', n: 'دلار', sym: 'USD', asset: 'usd', amounts: [1, 10, 50, 100, 200, 500, 1000, 5000], page: '/price/dollar', intro: 'در این صفحه دلار آمریکا را به تومان تبدیل می‌کنید. ماشین‌حساب و جدول زیر هر دو بر اساس نرخ دلار آزاد در بازار تهران کار می‌کنند که هر دقیقه به‌روز می‌شود؛ پس عددی که می‌بینید به قیمت خرید و فروش دلار نقدی در صرافی‌ها نزدیک است. دلار نیما و مبادله‌ای نرخ‌های رسمی تجاری هستند و برای خرید شخصی کاربرد ندارند. توضیح کامل این تفاوت را در مقالهٔ <a href="/learn/free-nima-exchange-dollar">فرق دلار آزاد، نیما و مبادله‌ای</a> بخوانید و روند روزانه را در <a href="/price/dollar">قیمت دلار امروز</a> دنبال کنید.' }
+};
+const convRate = (D, cv) => { if (!cv) return null; if (cv.asset) return toman(D.prices?.iran?.[cv.asset]?.p); const c = (D.prices?.crypto || []).find((x) => x.id === cv.from), r = rateOf(D); return c && r ? c.price * r : null; };
 
 // ---------- قالب‌بندی ----------
 export const esc = (s = '') => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -145,7 +240,7 @@ function common(D) {
 // هر صفحه: meta (عنوان/توضیح/مسیر)، sec (بخش‌های زنده)، tpl (چیدمان)
 export const PAGES = {
   home: {
-    meta: (D) => ({ title: `${SITE.name} | قیمت لحظه‌ای دلار، طلا، سکه و ارز دیجیتال + اخبار اقتصادی امروز`, desc: `قیمت لحظه‌ای بیت‌کوین و ارزهای دیجیتال، قیمت طلا، سکه، دلار و تتر امروز ${jshort()} به‌همراه تازه‌ترین اخبار اقتصادی و کریپتو؛ به‌روزرسانی خودکار هر دقیقه.`, path: '/' }),
+    meta: (D) => { const ir = D.prices?.iran || {}; return { title: `قیمت دلار، طلا و سکه امروز ${jshort()} | ${SITE.name}`, desc: fit(`قیمت لحظه‌ای دلار${ir.usd ? ` (${fa(toman(ir.usd.p))} تومان)` : ''}، طلای ۱۸ عیار، سکه امامی، تتر و بیت‌کوین امروز ${jshort()}`, ' به‌همراه خلاصهٔ بازار و تازه‌ترین اخبار اقتصادی', '؛ به‌روزرسانی هر دقیقه.', '.'), path: '/', faq: FAQ.home(D) }; },
     sec(D, st) {
       const p = D.prices || {}, ir = p.iran || {}, g = p.global || {}, news = D.news?.items || [];
       const btc = (p.crypto || []).find((c) => c.id === 'bitcoin');
@@ -170,16 +265,16 @@ export const PAGES = {
       };
     },
     tpl: (b, D) => `<h1 class="sr-only">قیمت لحظه‌ای ارز دیجیتال، طلا، سکه و دلار و اخبار اقتصادی امروز</h1>
-      ${b('stats', 'stats')}<section>${b('hero', 'hero')}</section><section>${b('summary', 'card summary')}</section>
+      ${b('stats', 'stats')}${introHtml(INTRO.home)}<section>${b('hero', 'hero')}</section><section>${b('summary', 'card summary')}</section>
       <section><div class="sec-head"><h2>قیمت ارزهای دیجیتال</h2><a class="more" href="/crypto">مشاهده همه ←</a></div>${b('top')}</section>
       <section><div class="sec-head"><h2>آخرین اخبار</h2>${b('ntabs', 'tabs')}</div>${b('ngrid', 'grid g3')}<div class="center" style="margin-top:18px"><a class="btn ghost" href="/news">اخبار بیشتر</a></div></section>
       <section><div class="sec-head"><h2>قیمت طلا و سکه</h2><a class="more" href="/market">جدول کامل ←</a></div>${b('gold', 'grid g4')}</section>
       <section><div class="sec-head"><h2>قیمت ارز و دلار</h2><a class="more" href="/market">جدول کامل ←</a></div>${b('fx', 'grid g4')}</section>
-      <section class="grid g3"><div class="card pad"><div class="sec-head"><h2>بیشترین رشد ۲۴ ساعت</h2></div>${b('gainers')}</div><div class="card pad"><div class="sec-head"><h2>بیشترین افت ۲۴ ساعت</h2></div>${b('losers')}</div><div class="card pad"><div class="sec-head"><h2>ترس و طمع</h2></div>${b('fng')}</div></section>${homeExtra(D)}`
+      <section class="grid g3"><div class="card pad"><div class="sec-head"><h2>بیشترین رشد ۲۴ ساعت</h2></div>${b('gainers')}</div><div class="card pad"><div class="sec-head"><h2>بیشترین افت ۲۴ ساعت</h2></div>${b('losers')}</div><div class="card pad"><div class="sec-head"><h2>ترس و طمع</h2></div>${b('fng')}</div></section>${homeExtra(D)}${faqHtml(FAQ.home(D))}`
   },
 
   crypto: {
-    meta: () => ({ title: `قیمت لحظه‌ای ارزهای دیجیتال امروز (دلاری و تومانی) | ${SITE.name}`, desc: 'قیمت لحظه‌ای ۱۰۰ ارز دیجیتال برتر شامل بیت‌کوین، اتریوم، تتر و سولانا به دلار و تومان؛ تغییرات ۲۴ ساعته و هفتگی، ارزش بازار و نمودار.', path: '/crypto', crumbs: [['خانه', '/'], ['ارزهای دیجیتال', '/crypto']] }),
+    meta: () => ({ title: `قیمت ارزهای دیجیتال امروز به دلار و تومان | ${SITE.name}`, desc: `قیمت لحظه‌ای ۱۰۰ ارز دیجیتال برتر امروز ${jshort()} شامل بیت‌کوین، اتریوم، تتر و سولانا به دلار و تومان؛ تغییرات ۲۴ ساعته و هفتگی، ارزش بازار و نمودار هفت‌روزه.`, path: '/crypto', crumbs: [['خانه', '/'], ['ارزهای دیجیتال', '/crypto']] }),
     sec(D, st) {
       const g = D.prices?.global || {}, f = D.prices?.fng, r = rateOf(D), sort = st.sort || { k: 'rank', d: 1 }, q = (st.q || '').toLowerCase();
       const list = (D.prices?.crypto || []).filter((c) => !q || (c.fa + c.name + c.symbol).toLowerCase().includes(q))
@@ -189,7 +284,7 @@ export const PAGES = {
         ctable: table(cryptoHead(true), cryptoRows(list, r, { tm: st.tm, full: true }))
       };
     },
-    tpl: (b) => `<h1 class="page-title">قیمت ارزهای دیجیتال</h1><p class="page-sub">قیمت لحظه‌ای ۱۰۰ ارز دیجیتال برتر بر اساس ارزش بازار — به دلار و تومان</p>${b('cstats', 'stats')}
+    tpl: (b) => `<h1 class="page-title">قیمت ارزهای دیجیتال</h1><p class="page-sub">قیمت لحظه‌ای ۱۰۰ ارز دیجیتال برتر بر اساس ارزش بازار — به دلار و تومان</p>${introHtml(INTRO.crypto)}${b('cstats', 'stats')}
       <div class="controls"><input class="input" id="q" placeholder="جستجوی ارز… (مثلاً بیت‌کوین یا BTC)" autocomplete="off" aria-label="جستجوی ارز"><div class="seg" id="unit"><button data-u="d" class="on">دلار</button><button data-u="t">تومان</button></div></div>
       ${b('ctable')}<p class="disclaimer">قیمت تومانی بر اساس نرخ لحظه‌ای تتر در بازار ایران محاسبه می‌شود. برای دیدن جزئیات هر ارز روی نام آن بزنید.</p>`
   },
@@ -199,7 +294,8 @@ export const PAGES = {
     meta(D, id) {
       const c = this.find(D, id); if (!c) return null;
       const r = rateOf(D);
-      return { title: `قیمت ${c.fa} (${c.symbol}) امروز به دلار و تومان — لحظه‌ای | ${SITE.name}`, desc: `قیمت لحظه‌ای ${c.fa} (${c.name}) امروز ${usd(c.price)}${r ? ` معادل ${fa(c.price * r, c.price * r < 10 ? 2 : 0)} تومان` : ''}؛ تغییرات ۲۴ ساعته، ارزش بازار، نمودار هفتگی و آخرین اخبار ${c.fa}.`, path: `/coin/${c.id}`, kw: [`قیمت ${plain(c.fa)}`, `قیمت ${c.fa} امروز`, `${plain(c.fa)} به تومان`, `قیمت ${c.symbol}`, `${c.name} price`].join('، '), crumbs: [['خانه', '/'], ['ارزهای دیجیتال', '/crypto'], [`قیمت ${c.fa}`, `/coin/${c.id}`]] };
+      const t = [`قیمت ${c.fa} (${c.symbol}) امروز به تومان و دلار | ${SITE.name}`, `قیمت ${c.fa} (${c.symbol}) امروز | ${SITE.name}`].find((x) => x.length <= 65) || `قیمت ${c.fa} امروز | ${SITE.name}`;
+      return { title: t, desc: fit(`قیمت لحظه‌ای ${c.fa} (${c.name}) امروز ${usd(c.price)}${r ? ` معادل ${fa(c.price * r, c.price * r < 10 ? 2 : 0)} تومان` : ''}`, `؛ تغییرات ۲۴ ساعته، ارزش بازار، نمودار هفتگی و آخرین اخبار ${c.fa}`, '؛ تغییرات ۲۴ ساعته، ارزش بازار و نمودار', ` به‌روز در ${jshort()}`, '.'), path: `/coin/${c.id}`, kw: [`قیمت ${plain(c.fa)}`, `قیمت ${c.fa} امروز`, `${plain(c.fa)} به تومان`, `قیمت ${c.symbol}`, `${c.name} price`].join('، '), crumbs: [['خانه', '/'], ['ارزهای دیجیتال', '/crypto'], [`قیمت ${c.fa}`, `/coin/${c.id}`]] };
     },
     sec(D, st, id) {
       const c = this.find(D, id); if (!c) return {};
@@ -215,7 +311,7 @@ export const PAGES = {
         cabout: `<h2>قیمت ${esc(c.fa)} امروز ${jshort()}</h2>
           <p>${esc(c.fa)} (${esc(c.name)}) با نماد ${esc(c.symbol)} در حال حاضر رتبهٔ ${fa(c.rank)} بازار ارزهای دیجیتال را از نظر ارزش بازار در اختیار دارد. قیمت هر واحد ${esc(c.fa)} اکنون ${usd(c.price)} است${r ? ` که با احتساب نرخ تتر (${fa(r)} تومان) معادل حدود ${fa(c.price * r, c.price * r < 10 ? 2 : 0)} تومان می‌شود` : ''}. ${c.ch24h != null ? `این ارز در ۲۴ ساعت گذشته ${fa(Math.abs(c.ch24h), 2)} درصد ${dir(c.ch24h)}` : ''}${c.ch7d != null ? ` و در هفت روز اخیر ${fa(Math.abs(c.ch7d), 2)} درصد ${dir(c.ch7d)} داشته است` : ''}.</p>
           <p>ارزش کل بازار ${esc(c.fa)} ${big(c.cap)} و حجم معاملات ۲۴ ساعتهٔ آن ${big(c.vol)} است.${c.ath ? ` بالاترین قیمت تاریخ ${esc(c.fa)} ${usd(c.ath)} بوده و قیمت فعلی ${fa(Math.max(athGap, 0), 1)} درصد پایین‌تر از این سقف قرار دارد.` : ''}${c.low ? ` کمترین و بیشترین قیمت ۲۴ ساعت گذشته به‌ترتیب ${usd(c.low)} و ${usd(c.high)} بوده است.` : ''}</p>
-          <h3>${esc(c.fa)} چند تومان است؟</h3><p>${r ? `هر ${esc(c.fa)} امروز حدود ${fa(c.price * r, c.price * r < 10 ? 2 : 0)} تومان قیمت دارد. برای تبدیل مقدارهای دیگر از <a href="/converter?from=${c.id}">مبدل ارز دیجیتال</a> استفاده کنید.` : 'نرخ تومانی در حال دریافت است.'}</p>
+          <h3>${esc(c.fa)} چند تومان است؟</h3><p>${r ? `هر ${esc(c.fa)} امروز حدود ${fa(c.price * r, c.price * r < 10 ? 2 : 0)} تومان قیمت دارد. برای تبدیل مقدارهای دیگر از ${c.id === 'bitcoin' ? '<a href="/converter/btc-to-toman">مبدل بیت‌کوین به تومان</a>' : c.id === 'tether' ? '<a href="/converter/usdt-to-toman">مبدل تتر به تومان</a>' : `<a href="/converter?from=${c.id}">مبدل ارز دیجیتال</a>`} استفاده کنید.` : 'نرخ تومانی در حال دریافت است.'}</p>
           <p>اگر «قیمت ${esc(plain(c.fa))}»، «${esc(plain(c.fa))} به تومان»، «قیمت ${esc(c.symbol)}» یا «${esc(c.name)} price» را جستجو کرده‌اید، قیمت لحظه‌ای ${esc(c.fa)} به دلار و تومان را در بالای همین صفحه می‌بینید.</p>${learnLink(c.id)}
           <p class="disclaimer">این صفحه به‌صورت خودکار و لحظه‌ای به‌روز می‌شود و توصیهٔ خرید یا فروش نیست.</p>`,
         cnews: news.length ? news.map(newsCard).join('') : empty(`خبر تازه‌ای دربارهٔ ${esc(c.fa)} نیست.`),
@@ -228,7 +324,7 @@ export const PAGES = {
   },
 
   market: {
-    meta: () => ({ title: `قیمت طلا، سکه، دلار و ارز امروز ${jshort()} — لحظه‌ای | ${SITE.name}`, desc: `قیمت لحظه‌ای طلای ۱۸ عیار، سکه امامی و بهار آزادی، نیم و ربع سکه، دلار آزاد، یورو، درهم و انس جهانی طلا امروز ${jshort()}.`, path: '/market', crumbs: [['خانه', '/'], ['طلا، سکه و ارز', '/market']] }),
+    meta: () => ({ title: `قیمت طلا، سکه، دلار و ارز امروز ${jshort()} | ${SITE.name}`, desc: `قیمت لحظه‌ای طلای ۱۸ عیار، مثقال، سکه امامی و بهار آزادی، نیم و ربع سکه، دلار آزاد، یورو، درهم و انس جهانی طلا امروز ${jshort()}؛ کمترین و بیشترین قیمت روز.`, path: '/market', crumbs: [['خانه', '/'], ['طلا، سکه و ارز', '/market']] }),
     sec(D) {
       const ir = D.prices?.iran || {};
       return {
@@ -240,7 +336,7 @@ export const PAGES = {
         mnews: (D.news?.items || []).filter((n) => n.cat === 'gold' || n.cat === 'currency').slice(0, 6).map(newsCard).join('') || empty()
       };
     },
-    tpl: (b) => `<h1 class="page-title">قیمت طلا، سکه و ارز امروز</h1><p class="page-sub">قیمت‌های لحظه‌ای بازار آزاد تهران به تومان</p>${b('mcards', 'grid g4')}
+    tpl: (b) => `<h1 class="page-title">قیمت طلا، سکه و ارز امروز</h1><p class="page-sub">قیمت‌های لحظه‌ای بازار آزاد تهران به تومان</p>${introHtml(INTRO.market)}${b('mcards', 'grid g4')}
       <section class="grid g2"><div><div class="sec-head"><h2>قیمت طلا</h2></div>${b('goldT')}</div><div><div class="sec-head"><h2>قیمت سکه</h2></div>${b('coinT')}</div></section>
       <section class="grid g2"><div><div class="sec-head"><h2>قیمت دلار و ارز</h2></div>${b('fxT')}</div><div><div class="sec-head"><h2>بازارهای جهانی و بورس</h2></div>${b('globalT')}</div></section>
       <section><div class="sec-head"><h2>اخبار طلا و ارز</h2><a class="more" href="/news/gold">همه ←</a></div>${b('mnews', 'grid g3')}</section>
@@ -250,8 +346,8 @@ export const PAGES = {
   price: {
     meta(D, slug) {
       const k = SLUG2KEY[slug], x = D.prices?.iran?.[k]; if (!x) return null;
-      const n = ASSETS[k][1];
-      return { title: `قیمت ${n} امروز ${jshort()} — لحظه‌ای | ${SITE.name}`, desc: `قیمت ${n} امروز ${jdate()}: ${val(k, x.p)} ${unitName(k)}؛ تغییرات روزانه، کمترین و بیشترین قیمت امروز و آخرین اخبار ${n} به‌صورت لحظه‌ای.`, path: `/price/${slug}`, kw: (SYN[k] || []).join('، '), crumbs: [['خانه', '/'], ['طلا، سکه و ارز', '/market'], [`قیمت ${n}`, `/price/${slug}`]] };
+      const n = ASSETS[k][1], q = ASSETS[k][3] === 'i' ? n : `قیمت ${n}`, u = unitName(k);
+      return { title: `${q} امروز ${jshort()} | ${SITE.name}`, desc: fit(`${q} امروز ${jdate()}: ${val(k, x.p)}${u ? ' ' + u : ''}${x.dp ? ` (${fa(Math.abs(x.dp), 2)}٪ ${dir(x.dp)})` : ''}`, '؛ کمترین و بیشترین قیمت امروز', `، تغییرات روزانه و آخرین اخبار ${n}`, ' به‌صورت لحظه‌ای', '؛ به‌روزرسانی هر دقیقه', '.'), path: `/price/${slug}`, kw: (SYN[k] || []).join('، '), faq: FAQ[k]?.(D), crumbs: [['خانه', '/'], ['طلا، سکه و ارز', '/market'], [q, `/price/${slug}`]] };
     },
     sec(D, st, slug) {
       const k = SLUG2KEY[slug], ir = D.prices?.iran || {}, x = ir[k]; if (!x) return {};
@@ -260,7 +356,7 @@ export const PAGES = {
       const news = relatedNews(D, words);
       const others = Object.keys(ASSETS).filter((o) => o !== k && ir[o]);
       return {
-        phead: `<div class="coin big"><span class="ico xl">${icon}</span><div><h1>قیمت ${esc(n)} امروز</h1><span class="muted">${jdate()}</span></div></div>
+        phead: `<div class="coin big"><span class="ico xl">${icon}</span><div><h1>${ASSETS[k][3] === 'i' ? '' : 'قیمت '}${esc(n)} امروز</h1><span class="muted">${jdate()}</span></div></div>
           <div class="bigprice"><b class="ltr" data-k="a-${k}">${val(k, x.p)}</b> <small>${u}</small> ${pct(x.dp)}</div>`,
         pstats: [statBox('تغییر امروز', x.d ? val(k, Math.abs(x.d)) : '—', x.dp), statBox('کمترین امروز', x.l ? val(k, x.l) : '—'), statBox('بیشترین امروز', x.h ? val(k, x.h) : '—'), statBox('آخرین به‌روزرسانی', x.ts ? jtime(tsDate(x.ts)) : '—')].join(''),
         pabout: `<h2>قیمت ${esc(n)} امروز چند است؟</h2><p>قیمت ${esc(n)} امروز ${jdate()} ${val(k, x.p)} ${u} است${x.dp ? ` که نسبت به روز گذشته ${fa(Math.abs(x.dp), 2)} درصد ${dir(x.dp)} نشان می‌دهد` : ''}.${x.l && x.h ? ` کمترین قیمت ${esc(n)} امروز ${val(k, x.l)} و بیشترین آن ${val(k, x.h)} ${u} بوده است.` : ''}${x.ts ? ` آخرین به‌روزرسانی این قیمت ساعت ${jtime(tsDate(x.ts))} به وقت تهران انجام شده است.` : ''}</p>
@@ -269,15 +365,22 @@ export const PAGES = {
         pothers: others.map((o) => `<a class="chip-link" href="/price/${ASSETS[o][0]}">قیمت ${esc(ASSETS[o][1])}</a>`).join('')
       };
     },
-    tpl: (b) => `<section class="card pad coinhead">${b('phead')}</section>${b('pstats', 'stats s4')}<section class="card pad prose">${b('pabout')}</section>
-      <section><div class="sec-head"><h2>آخرین اخبار مرتبط</h2></div>${b('pnews', 'grid g3')}</section><section><div class="sec-head"><h2>قیمت‌های دیگر</h2></div>${b('pothers', 'chips')}</section>`
+    tpl(b, D, slug) {
+      const k = SLUG2KEY[slug], ir = D.prices?.iran || {}, g = GROUP[k];
+      const rk = Object.keys(D.reports || {}).sort().pop();
+      const rel = [...(REL[g] || []).filter((o) => o !== k && ir[o]).map((o) => [`/price/${ASSETS[o][0]}`, `قیمت ${ASSETS[o][1]}`]), ...(REL_X[k] || []), ...(LEARN[k] || []).map((a) => [`/learn/${a}`, LEARN_T[a]]),
+        rk ? [`/report/${rk}`, 'آخرین گزارش روزانهٔ بازار'] : ['/report', 'گزارش روزانهٔ بازار'], ['/market', 'جدول کامل طلا، سکه و ارز'], ['/converter', 'مبدل ارز']];
+      return `<section class="card pad coinhead">${b('phead')}</section>${ABOUT[k] ? introHtml(`${ABOUT[k]} ${GROUP_TXT[g]}`) : ''}${b('pstats', 'stats s4')}<section class="card pad prose">${b('pabout')}</section>${faqHtml(FAQ[k]?.(D))}
+      <section><div class="sec-head"><h2>صفحه‌های مرتبط</h2></div><div class="chips">${rel.map(([h, t]) => `<a class="chip-link" href="${h}">${esc(t)}</a>`).join('')}</div></section>
+      <section><div class="sec-head"><h2>آخرین اخبار مرتبط</h2></div>${b('pnews', 'grid g3')}</section><section><div class="sec-head"><h2>قیمت‌های دیگر</h2></div>${b('pothers', 'chips')}</section>`;
+    }
   },
 
   news: {
     meta(D, cat, q) {
       if (cat && !CAT[cat]) return null;
       const name = cat ? CAT[cat][0] : '';
-      return { title: q ? `جستجوی «${q}» در اخبار | ${SITE.name}` : cat ? `اخبار ${name} امروز — آخرین خبرهای ${name} | ${SITE.name}` : `آخرین اخبار اقتصادی، ارز دیجیتال، طلا و دلار امروز | ${SITE.name}`, desc: cat ? `تازه‌ترین اخبار ${name} امروز ${jshort()} از معتبرترین رسانه‌ها؛ به‌روزرسانی خودکار و لحظه‌ای.` : `تازه‌ترین تیترهای اخبار ارز دیجیتال، طلا و سکه، دلار، بورس و اقتصاد ایران امروز ${jshort()}؛ به‌روزرسانی خودکار هر چند دقیقه.`, path: cat ? `/news/${cat}` : '/news', noindex: !!q, crumbs: [['خانه', '/'], ['اخبار', '/news'], ...(cat ? [[`اخبار ${name}`, `/news/${cat}`]] : [])] };
+      return { title: q ? `جستجوی «${q}» در اخبار | ${SITE.name}` : cat ? `اخبار ${name} امروز — آخرین خبرهای ${name} | ${SITE.name}` : `آخرین اخبار اقتصادی، ارز دیجیتال، طلا و دلار امروز | ${SITE.name}`, desc: cat ? fit(`تازه‌ترین اخبار ${name} امروز ${jshort()} از معتبرترین رسانه‌های اقتصادی ایران`, `؛ تیترهای مهم ${name}، تحلیل‌ها و گزارش‌های بازار`, ' با به‌روزرسانی خودکار هر چند دقیقه', '.') : `تازه‌ترین تیترهای اخبار ارز دیجیتال، طلا و سکه، دلار، بورس و اقتصاد ایران امروز ${jshort()} از رسانه‌های معتبر؛ به‌روزرسانی خودکار هر چند دقیقه.`, path: cat ? `/news/${cat}` : '/news', noindex: !!q, crumbs: [['خانه', '/'], ['اخبار', '/news'], ...(cat ? [[`اخبار ${name}`, `/news/${cat}`]] : [])] };
     },
     sec(D, st, cat) {
       const all = D.news?.items || [], q = st.q || '', shown = st.shown || 30;
@@ -294,19 +397,32 @@ export const PAGES = {
   },
 
   converter: {
-    meta: () => ({ title: `مبدل ارز دیجیتال به تومان و دلار (بیت‌کوین، تتر، اتریوم) | ${SITE.name}`, desc: 'تبدیل آنلاین بیت‌کوین، اتریوم، تتر و ۱۰۰ ارز دیجیتال دیگر به تومان و دلار با قیمت لحظه‌ای.', path: '/converter', crumbs: [['خانه', '/'], ['مبدل', '/converter']] }),
-    sec: () => ({}),
-    tpl: (b, D) => {
+    meta(D, pair) {
+      if (!pair) return { title: `مبدل ارز دیجیتال به تومان و دلار (بیت‌کوین، تتر) | ${SITE.name}`, desc: 'تبدیل آنلاین بیت‌کوین، اتریوم، تتر و ۱۰۰ ارز دیجیتال دیگر به تومان، دلار یا به یکدیگر با قیمت لحظه‌ای؛ محاسبهٔ تومانی بر اساس نرخ روز تتر در بازار ایران.', path: '/converter', crumbs: [['خانه', '/'], ['مبدل', '/converter']] };
+      const cv = CONV[pair]; if (!cv) return null;
+      const r = convRate(D, cv);
+      return { title: `تبدیل ${cv.n} به تومان — مبدل ${cv.sym} به تومان امروز | ${SITE.name}`, desc: fit(`${r ? `هر ${cv.n} امروز ${jshort()} حدود ${fa(r, r < 10 ? 2 : 0)} تومان است؛ ` : ''}مبدل آنلاین ${cv.n} (${cv.sym}) به تومان با قیمت لحظه‌ای`, '، جدول تبدیل مقادیر رایج', ` و لینک به نمودار و اخبار ${cv.n}`, ' و به‌روزرسانی هر دقیقه', '.'), path: `/converter/${pair}`, crumbs: [['خانه', '/'], ['مبدل', '/converter'], [`تبدیل ${cv.n} به تومان`, `/converter/${pair}`]] };
+    },
+    sec(D, st, pair) {
+      const cv = CONV[pair]; if (!cv) return {};
+      const r = convRate(D, cv);
+      return { ctable: r ? table(`<tr><th>${esc(cv.n)} (${cv.sym})</th><th>معادل تومان</th></tr>`, cv.amounts.map((a) => `<tr><td class="ltr">${fa(a, 4)} ${cv.sym}</td><td><b class="ltr">${fa(a * r, a * r < 10 ? 2 : 0)}</b> <small class="muted">تومان</small></td></tr>`).join('')) : empty() };
+    },
+    tpl: (b, D, pair) => {
+      const cv = CONV[pair];
       const opts = [['IRT', 'تومان ایران'], ['USD', 'دلار آمریکا (USD)'], ...(D.prices?.crypto || []).map((c) => [c.id, `${c.fa} (${c.symbol})`])].map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
-      return `<h1 class="page-title center">مبدل ارز دیجیتال</h1><p class="page-sub center">تبدیل ارزهای دیجیتال به تومان، دلار یا به یکدیگر با قیمت لحظه‌ای</p>
+      const others = Object.entries(CONV).filter(([p]) => p !== pair).map(([p, o]) => `<a class="chip-link" href="/converter/${p}">تبدیل ${esc(o.n)} به تومان</a>`).join('');
+      return `<h1 class="page-title center">${cv ? `تبدیل ${esc(cv.n)} به تومان` : 'مبدل ارز دیجیتال'}</h1><p class="page-sub center">${cv ? `مبدل لحظه‌ای ${esc(cv.n)} (${cv.sym}) به تومان` : 'تبدیل ارزهای دیجیتال به تومان، دلار یا به یکدیگر با قیمت لحظه‌ای'}</p>
       <div class="card conv"><label for="amt">مقدار</label><input class="input" id="amt" value="1" inputmode="decimal" style="width:100%">
-      <label for="from">از</label><select class="input" id="from" style="width:100%">${opts}</select><div class="swap"><button class="icon-btn" id="swap" title="جابجایی" type="button">⇅</button></div>
-      <label for="to">به</label><select class="input" id="to" style="width:100%">${opts}</select><div class="res" id="res">—</div><p class="disclaimer center" id="rateNote"></p></div>`;
+      <label for="from">از</label><select class="input" id="from" style="width:100%"${cv ? ` data-def="${cv.from}"` : ''}>${opts}</select><div class="swap"><button class="icon-btn" id="swap" title="جابجایی" type="button">⇅</button></div>
+      <label for="to">به</label><select class="input" id="to" style="width:100%">${opts}</select><div class="res" id="res">—</div><p class="disclaimer center" id="rateNote"></p></div>
+      ${introHtml(cv ? cv.intro : INTRO.converter)}${cv ? `<section><div class="sec-head"><h2>جدول تبدیل ${esc(cv.n)} به تومان</h2></div>${b('ctable')}</section>` : ''}
+      <section><div class="sec-head"><h2>${cv ? 'تبدیل‌ها و صفحه‌های مرتبط' : 'تبدیل‌های پرجستجو'}</h2></div><div class="chips">${others}${cv ? `<a class="chip-link" href="/converter">مبدل همهٔ ارزها</a><a class="chip-link" href="${cv.page}">قیمت ${esc(cv.n)} امروز</a>` : ''}<a class="chip-link" href="/price/dollar">قیمت دلار</a><a class="chip-link" href="/price/tether-toman">قیمت تتر</a><a class="chip-link" href="/crypto">قیمت ارزهای دیجیتال</a><a class="chip-link" href="/report">گزارش روزانهٔ بازار</a></div></section>`;
     }
   },
 
   about: {
-    meta: () => ({ title: `درباره ما | ${SITE.name}`, desc: `دربارهٔ ${SITE.name}، مرجع لحظه‌ای قیمت و اخبار بازارهای مالی.`, path: '/about', crumbs: [['خانه', '/'], ['درباره ما', '/about']] }),
+    meta: () => ({ title: `درباره ما | ${SITE.name}`, desc: `دربارهٔ ${SITE.name} (ابزارهوش)، مرجع لحظه‌ای قیمت دلار، طلا، سکه و ارزهای دیجیتال و اخبار اقتصادی؛ منابع داده، روش به‌روزرسانی قیمت‌ها و نحوهٔ استفاده از سایت.`, path: '/about', crumbs: [['خانه', '/'], ['درباره ما', '/about']] }),
     sec: () => ({}),
     tpl: () => `<div class="card pad prose" style="max-width:780px;margin:20px auto"><h1 class="page-title">درباره ${SITE.name}</h1>
       <p>${SITE.name} (ابزارهوش) یک مرجع لحظه‌ای قیمت و اخبار بازار است که قیمت ارزهای دیجیتال، طلا، سکه، دلار و سایر ارزها را هر دقیقه و تازه‌ترین تیترهای اقتصادی را هر چند دقیقه به‌صورت خودکار جمع‌آوری می‌کند.</p>
@@ -335,10 +451,12 @@ export function renderDocument(route, D, m) {
   const url = m.path ? SITE.url + m.path : null;
   const ld = [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: SITE.alt, url: SITE.url + '/', inLanguage: 'fa-IR', potentialAction: { '@type': 'SearchAction', target: SITE.url + '/news?q={search_term_string}', 'query-input': 'required name=search_term_string' } },
-    { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, alternateName: SITE.alt, url: SITE.url + '/', logo: SITE.url + '/favicon.svg' },
+    { '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE.url + '/#org', name: SITE.name, alternateName: SITE.alt, url: SITE.url + '/', logo: { '@type': 'ImageObject', url: SITE.url + '/logo.png', width: 512, height: 512 }, image: SITE.url + '/og.jpg' },
     url && { '@context': 'https://schema.org', '@type': 'WebPage', name: m.title, description: m.desc, url, inLanguage: 'fa-IR', dateModified: D.prices?.updated || new Date().toISOString(), isPartOf: { '@id': SITE.url + '/' } },
-    m.crumbs && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: m.crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE.url + p })) }
+    m.crumbs && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: m.crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE.url + p })) },
+    m.faq?.length && { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: m.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
   ].filter(Boolean);
+  const img = SITE.url + '/og.jpg';
   const path = m.path || '';
   const active = (h) => (h === '/' ? path === '/' : path.startsWith(h));
   const popular = [['/price/dollar', 'قیمت دلار'], ['/price/gold-18k', 'قیمت طلا'], ['/price/emami-coin', 'قیمت سکه'], ['/price/tether-toman', 'قیمت تتر'], ['/coin/bitcoin', 'قیمت بیت‌کوین'], ['/coin/ethereum', 'قیمت اتریوم'], ['/price/euro', 'قیمت یورو'], ['/price/gold-ounce', 'قیمت انس طلا']];
@@ -350,10 +468,12 @@ export function renderDocument(route, D, m) {
 <title>${esc(m.title)}</title>
 <meta name="description" content="${esc(m.desc)}">
 ${m.kw ? `<meta name="keywords" content="${esc(m.kw)}">\n` : ''}${m.noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'}
-${url ? `<link rel="canonical" href="${url}">` : ''}
-<meta property="og:type" content="website"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="fa_IR">
+${url ? `<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="fa" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">` : ''}
+<meta property="og:type" content="${m.type === 'article' ? 'article' : 'website'}"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="${esc(m.title)}"><meta property="og:description" content="${esc(m.desc)}">${url ? `<meta property="og:url" content="${url}">` : ''}
-<meta name="twitter:card" content="summary"><meta name="theme-color" content="#0a0e16">
+<meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${SITE.name} — ${SITE.tagline}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(m.title)}"><meta name="twitter:description" content="${esc(m.desc)}"><meta name="twitter:image" content="${img}"><meta name="theme-color" content="#0a0e16">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
@@ -379,7 +499,7 @@ ${P.tpl(b, D, route.param)}
   <div><h4>اخبار</h4><ul>${Object.entries(CAT).map(([k, [t]]) => `<li><a href="/news/${k}">اخبار ${t}</a></li>`).join('')}<li><a href="/report">گزارش روزانهٔ بازار</a></li><li><a href="/learn">آموزش بازار</a></li><li><a href="/converter">مبدل ارز</a></li><li><a href="/about">درباره ما</a></li></ul></div>
 </div><div class="copy"><span>© ${SITE.name} — ${SITE.domain}</span><span>منابع داده: CoinGecko، نوبیتکس، TGJU و رسانه‌های اقتصادی</span></div></div></footer>
 <script type="application/json" id="route">${JSON.stringify(route).replace(/</g, '\\u' + '003c')}</script>
-<script type="module" src="/assets/app.mjs?v=3"></script>
+<script type="module" src="/assets/app.mjs?v=4"></script>
 </body>
 </html>`;
 }
