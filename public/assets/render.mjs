@@ -35,7 +35,7 @@ export const LEARN_T = { 'what-is-bitcoin': 'بیت‌کوین چیست؟', 'wha
 const learnLink = (k) => LEARN[k] ? `<p>📘 بیشتر بخوانید: ${LEARN[k].map((a) => `<a href="/learn/${a}">${LEARN_T[a]}</a>`).join('، ')}</p>` : '';
 const plain = (t) => String(t).split(String.fromCharCode(8204)).join(' ');
 // توضیح متا بین ۱۲۰ تا ۱۶۰ نویسه: تکه‌های اختیاری تا وقتی جا هست اضافه می‌شوند
-const fit = (base, ...more) => { let s = base; for (const x of more) if (x && (s + x).length <= 160) s += x; return s; };
+const fit = (base, ...more) => { let s = base; for (const x of more) { const y = Array.isArray(x) ? x.find((z) => (s + z).length <= 160) : x; if (y && (s + y).length <= 160) s += y; } return s; };
 
 // ---------- متن معرفی صفحه‌ها (دیده می‌شود؛ فقط سمت سرور) ----------
 const INTRO = {
@@ -295,7 +295,7 @@ export const PAGES = {
       const c = this.find(D, id); if (!c) return null;
       const r = rateOf(D);
       const t = [`قیمت ${c.fa} (${c.symbol}) امروز به تومان و دلار | ${SITE.name}`, `قیمت ${c.fa} (${c.symbol}) امروز | ${SITE.name}`].find((x) => x.length <= 65) || `قیمت ${c.fa} امروز | ${SITE.name}`;
-      return { title: t, desc: fit(`قیمت لحظه‌ای ${c.fa} (${c.name}) امروز ${usd(c.price)}${r ? ` معادل ${fa(c.price * r, c.price * r < 10 ? 2 : 0)} تومان` : ''}`, `؛ تغییرات ۲۴ ساعته، ارزش بازار، نمودار هفتگی و آخرین اخبار ${c.fa}`, '؛ تغییرات ۲۴ ساعته، ارزش بازار و نمودار', ` به‌روز در ${jshort()}`, '.'), path: `/coin/${c.id}`, kw: [`قیمت ${plain(c.fa)}`, `قیمت ${c.fa} امروز`, `${plain(c.fa)} به تومان`, `قیمت ${c.symbol}`, `${c.name} price`].join('، '), crumbs: [['خانه', '/'], ['ارزهای دیجیتال', '/crypto'], [`قیمت ${c.fa}`, `/coin/${c.id}`]] };
+      return { title: t, desc: fit(`قیمت لحظه‌ای ${c.fa} (${c.name}) امروز ${usd(c.price)}${r ? ` معادل ${fa(c.price * r, c.price * r < 10 ? 2 : 0)} تومان` : ''}`, [`؛ تبدیل ${c.fa} به تومان، تغییرات ۲۴ ساعته، نمودار هفتگی و اخبار`, `؛ تبدیل به تومان، تغییرات ۲۴ ساعته و نمودار`, '؛ تغییرات ۲۴ ساعته و نمودار'], '.'), path: `/coin/${c.id}`, kw: [`قیمت ${plain(c.fa)}`, `قیمت ${c.fa} امروز`, `${plain(c.fa)} به تومان`, `قیمت ${c.symbol}`, `${c.name} price`].join('، '), crumbs: [['خانه', '/'], ['ارزهای دیجیتال', '/crypto'], [`قیمت ${c.fa}`, `/coin/${c.id}`]] };
     },
     sec(D, st, id) {
       const c = this.find(D, id); if (!c) return {};
