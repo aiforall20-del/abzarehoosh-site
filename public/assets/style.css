@@ -179,3 +179,57 @@ main.wrap{padding-top:22px;padding-bottom:50px}
 .pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
 .livebox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0;background:var(--card2)}.livebox b{font-size:22px}
 .learn{max-width:860px;margin:0 auto}.learn ul{padding-inline-start:22px;margin-bottom:10px;line-height:2.1}
+/* ===== ارتقای بصری و گرافیکی ===== */
+body{background-image:radial-gradient(900px 420px at 85% -60px,rgba(255,122,26,.11),transparent 65%),radial-gradient(700px 380px at 12% 20px,rgba(22,199,132,.07),transparent 60%);background-repeat:no-repeat}
+[data-theme=light] body{background-image:radial-gradient(900px 420px at 85% -60px,rgba(255,122,26,.09),transparent 65%),radial-gradient(700px 380px at 12% 20px,rgba(22,199,132,.06),transparent 60%)}
+.ltr,.stat .v,.pcard .p,.bigprice,td{font-variant-numeric:tabular-nums}
+.chip.flat{background:rgba(141,151,169,.14);color:var(--muted)}
+.card{transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+a.card:hover{border-color:color-mix(in srgb,var(--brand) 52%,var(--line));transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,0,0,.22)}
+[data-theme=light] a.card:hover{box-shadow:0 10px 28px rgba(20,30,60,.11)}
+.btn{transition:transform .18s ease,filter .18s ease}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.icon-btn:focus-visible,.input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* هدر قهرمان صفحهٔ اصلی */
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 22px;margin-bottom:16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--brand) 28%,var(--line));background:linear-gradient(125deg,color-mix(in srgb,var(--card) 92%,var(--brand)),var(--card2));box-shadow:var(--shadow)}
+.hero-title{font-size:24px;font-weight:800;line-height:1.45;background:linear-gradient(100deg,var(--text) 25%,var(--brand2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=light] .hero-title{background:linear-gradient(100deg,#141a26 30%,#d95b00 100%);-webkit-background-clip:text;background-clip:text}
+.hero-sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--bg2);color:var(--text);transition:.2s}
+.pill-btn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
+.pill-btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#1a0d00;border-color:transparent;box-shadow:0 6px 20px rgba(255,122,26,.28)}
+.pill-btn.primary:hover{color:#1a0d00;filter:brightness(1.06)}
+/* نوار ابزارهای هوشمند */
+.tools-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.tool-card{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(145deg,var(--card),var(--card2))}
+.tool-card .tool-ico,.tool-card-lg .tool-ico{width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:linear-gradient(135deg,rgba(255,122,26,.22),rgba(255,210,63,.16));border:1px solid rgba(255,176,32,.26)}
+.tool-card b{display:block;font-size:14.5px;font-weight:700;line-height:1.5}
+.tool-card div span{display:block;font-size:12px;color:var(--muted);line-height:1.6}
+.tool-arr{margin-inline-start:auto;color:var(--brand);font-weight:800;font-size:16px}
+.tool-card-lg{display:flex;flex-direction:column;gap:10px}
+.tool-card-lg h2{font-size:17px;font-weight:800}
+.tool-card-lg p{font-size:13.5px;flex:1}
+/* ماشین‌حساب‌ها */
+.calc-box{max-width:860px}
+.calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.calc-grid .input{width:100%;min-width:0}
+.calc-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.calc-summary>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.calc-summary span{display:block;font-size:12.5px;margin-bottom:4px}
+.calc-summary b{font-size:18px;font-weight:800}
+.calc-breakdown{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.calc-breakdown>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:13.5px}
+.calc-breakdown span{color:var(--muted)}
+/* اسکرول‌بار تمیز جداول و فوتر ۴ ستونه */
+.tbl-wrap::-webkit-scrollbar{height:6px}
+.tbl-wrap::-webkit-scrollbar-track{background:transparent}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.fgrid.fgrid4{grid-template-columns:1.5fr 1fr 1fr 1fr}
+.ticker-dup{display:inline-flex;gap:28px}
+.about-page h2{margin-top:22px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.about-page ul{padding-inline-start:20px;line-height:2.1}
+.about-page code{background:var(--card2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:13px}
+@media (max-width:900px){.tools-strip,.fgrid.fgrid4{grid-template-columns:1fr}.calc-summary{grid-template-columns:1fr}}
+@media (max-width:560px){.hero-top{padding:16px}.hero-title{font-size:19px}.calc-grid,.calc-breakdown{grid-template-columns:1fr}}
+

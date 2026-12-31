@@ -101,6 +101,9 @@ function route(pathname, qs) {
   if ((m = p.match(/^\/news\/([a-z]+)$/)) && CAT[m[1]]) return { page: 'news', param: m[1] };
   if ((m = p.match(/^\/coin\/([a-z0-9-]+)$/))) return { page: 'coin', param: m[1] };
   if ((m = p.match(/^\/price\/([a-z0-9-]+)$/))) return { page: 'price', param: m[1] };
+  if (p === '/calculator') return { page: 'calculators' };
+  if (p === '/calculator/coin-bubble') return { page: 'calcCoinBubble' };
+  if (p === '/calculator/gold-price') return { page: 'calcGoldPrice' };
   if (p === '/report') return { page: 'reports' };
   if ((m = p.match(/^\/report\/(\d{4}-\d{2}-\d{2})$/))) return { page: 'report', param: m[1] };
   if (p === '/learn') return { page: 'learn' };
@@ -108,14 +111,23 @@ function route(pathname, qs) {
   return null;
 }
 function sitemap() {
-  const now = D.prices.updated || new Date().toISOString();
-  const urls = [['/', 'always', '1.0'], ['/crypto', 'always', '0.9'], ['/market', 'always', '0.9'], ['/news', 'always', '0.9'], ['/converter', 'daily', '0.6'], ...Object.keys(CONV).map((k) => [`/converter/${k}`, 'hourly', '0.7']), ['/about', 'monthly', '0.3'],
-    ...Object.keys(CAT).map((k) => [`/news/${k}`, 'always', '0.8']),
-    ...Object.entries(ASSETS).filter(([k]) => D.prices.iran?.[k]).map(([, a]) => [`/price/${a[0]}`, 'always', '0.8']),
-    ...(D.prices.crypto || []).map((c) => [`/coin/${c.id}`, 'hourly', c.rank <= 20 ? '0.8' : '0.6']),
-    ['/report', 'daily', '0.7'], ...Object.keys(D.reports).map((k) => [`/report/${k}`, 'daily', '0.5']),
-    ['/learn', 'weekly', '0.6'], ...ARTICLES.map((a) => [`/learn/${a.slug}`, 'monthly', '0.6'])];
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, f, p]) => `<url><loc>${SITE.url}${u}</loc><lastmod>${now}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`;
+  const liveMod = D.prices.updated || new Date().toISOString();
+  const latestArt = ARTICLES.map((a) => a.date).filter(Boolean).sort().pop() || '2026-12-31';
+  const repKeys = Object.keys(D.reports || {}).sort();
+  const latestRep = repKeys.length ? D.reports[repKeys.at(-1)].at : liveMod;
+  const aboutMod = '2026-12-31';
+  const urls = [
+    ['/', 'always', '1.0', liveMod], ['/crypto', 'always', '0.9', liveMod], ['/market', 'always', '0.9', liveMod], ['/news', 'always', '0.9', liveMod],
+    ['/converter', 'daily', '0.7', liveMod], ...Object.keys(CONV).map((k) => [`/converter/${k}`, 'hourly', '0.7', liveMod]),
+    ['/calculator', 'weekly', '0.8', liveMod], ['/calculator/coin-bubble', 'hourly', '0.8', liveMod], ['/calculator/gold-price', 'hourly', '0.8', liveMod],
+    ['/about', 'monthly', '0.4', aboutMod],
+    ...Object.keys(CAT).map((k) => [`/news/${k}`, 'always', '0.8', liveMod]),
+    ...Object.entries(ASSETS).filter(([k]) => D.prices.iran?.[k]).map(([, a]) => [`/price/${a[0]}`, 'always', '0.8', liveMod]),
+    ...(D.prices.crypto || []).map((c) => [`/coin/${c.id}`, 'hourly', c.rank <= 20 ? '0.8' : '0.6', liveMod]),
+    ['/report', 'daily', '0.7', latestRep], ...repKeys.map((k) => [`/report/${k}`, 'monthly', '0.5', D.reports[k].at || latestRep]),
+    ['/learn', 'weekly', '0.7', latestArt], ...ARTICLES.map((a) => [`/learn/${a.slug}`, 'monthly', '0.7', a.date || latestArt])
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, f, p, mod]) => `<url><loc>${SITE.url}${u}</loc><lastmod>${mod}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`;
 }
 
 function send(req, res, status, body, type, extra = {}) {
@@ -144,7 +156,7 @@ createServer(async (req, res) => {
     if (p === '/api/news' || p === '/data/news.json') return send(req, res, 200, JSON.stringify(D.news), JSONT, { 'cache-control': 'no-cache', 'access-control-allow-origin': '*' });
     if (p === '/api/status') return send(req, res, 200, JSON.stringify({ now: new Date().toISOString(), uptime: process.uptime() | 0, fresh: Object.fromEntries(Object.entries(T).map(([k, v]) => [k, v ? Math.round((Date.now() - v) / 1000) + 's ago' : 'never'])), coins: D.prices.crypto?.length, news: D.news.items.length, status }, null, 2), JSONT, { 'cache-control': 'no-store' });
     if (p === '/sitemap.xml') return send(req, res, 200, sitemap(), 'application/xml; charset=utf-8', { 'cache-control': 'public, max-age=600' });
-    if (p === '/robots.txt') return send(req, res, 200, `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE.url}/sitemap.xml\n`, 'text/plain; charset=utf-8');
+    if (p === '/robots.txt') return send(req, res, 200, `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /data/\n\nSitemap: ${SITE.url}/sitemap.xml\n`, 'text/plain; charset=utf-8');
 
     // صفحه‌ها (رندر سمت سرور)
     const r = route(p, u.searchParams);
